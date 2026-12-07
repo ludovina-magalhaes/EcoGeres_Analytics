@@ -1,0 +1,88 @@
+# EcoGeres Analytics Platform
+# Synthetic data generation configuration
+
+project:
+  name: EcoGeres Analytics
+  seed: 42
+  currency: EUR
+  encoding: utf-8
+  output_directory: data/raw
+
+period:
+  start_date: "2023-01-01"
+  end_date: "2025-12-31"
+  snapshot_date: "2025-11-30"
+
+volumes:
+  clientes: 4500
+  operadores: 60
+  ofertas: 400
+  atividades: 240
+  alojamentos: 160
+  praticas_sustentaveis: 25
+  oferta_pratica: 1000
+  reservas: 8000
+  avaliacoes: 2400
+
+business:
+  commission_rate: 0.15
+
+clientes:
+  countries:
+    - country: Portugal
+      locale: pt_PT
+      weight: 0.65
+
+    - country: Espanha
+      locale: es_ES
+      weight: 0.15
+
+    - country: França
+      locale: fr_FR
+      weight: 0.07
+
+    - country: Alemanha
+      locale: de_DE
+      weight: 0.05
+
+    - country: Reino Unido
+      locale: en_GB
+      weight: 0.04
+
+    - country: Países Baixos
+      locale: nl_NL
+      weight: 0.02
+
+    - country: Bélgica
+      locale: fr_BE
+      weight: 0.02
+
+  age_groups:
+    - min_age: 18
+      max_age: 24
+      weight: 0.10
+
+    - min_age: 25
+      max_age: 34
+      weight: 0.25
+
+    - min_age: 35
+      max_age: 44
+      weight: 0.30
+
+    - min_age: 45
+      max_age: 54
+      weight: 0.20
+
+    - min_age: 55
+      max_age: 64
+      weight: 0.10
+
+    - min_age: 65
+      max_age: 80
+      weight: 0.05
+
+  gender:
+    feminino: 0.50
+    masculino: 0.47
+    null_rate: 0.03  
