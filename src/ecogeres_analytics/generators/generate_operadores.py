@@ -79,6 +79,18 @@ def generate_operadores() -> None:
         "Turismo Rural",
     ]
 
+    variation_count = round(
+        total_operadores * operator_config["phone_format_variation_rate"]
+    )
+    phone_variation_ids = {
+        int(i)
+        for i in rng.choice(
+            np.arange(1, total_operadores + 1),
+            size=variation_count,
+            replace=False,
+        )
+    }
+
     operadores = []
 
     for id_operador in range(1, total_operadores + 1):
@@ -107,9 +119,7 @@ def generate_operadores() -> None:
         )
 
         # Introduce phone format variations
-        if rng.random() < operator_config[
-            "phone_format_variation_rate"
-        ]:
+        if id_operador in phone_variation_ids:
             telefone = f"+351{phone_digits}"
 
         # Unique fictional email

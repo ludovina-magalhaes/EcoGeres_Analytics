@@ -92,6 +92,31 @@ def generate_clientes() -> None:
         gender_config["null_rate"],
     ]
 
+    # Exact counts (not probabilities) so the control log is exact
+    n_fem = round(total_clientes * gender_config["feminino"])
+    n_masc = round(total_clientes * gender_config["masculino"])
+    n_null = total_clientes - n_fem - n_masc
+    genero_list = (
+        ["feminino"] * n_fem + ["masculino"] * n_masc + [None] * n_null
+    )
+    rng.shuffle(genero_list)
+
+    # Exact number of customers whose city is written in UPPERCASE
+    variation_rate = customer_config.get(
+        "localidade_format_variation_rate", 0.02
+    )
+    localidade_variation_ids = {
+        int(i)
+        for i in rng.choice(
+            np.arange(1, total_clientes + 1),
+            size=round(total_clientes * variation_rate),
+            replace=False,
+        )
+    }
+
+    # city -> country mapping, exported as a dbt seed
+    city_country = {}
+
     clientes = []
 
     for id_cliente in range(1, total_clientes + 1):
@@ -100,11 +125,8 @@ def generate_clientes() -> None:
 
         fake = faker_instances[country]
 
-        # Generate gender
-        genero = rng.choice(
-            gender_values,
-            p=gender_weights,
-        )
+        # Gender (pre-assigned, exact counts)
+        genero = genero_list[id_cliente - 1]
 
         # Generate customer name
         if genero == "feminino":
@@ -151,8 +173,17 @@ def generate_clientes() -> None:
         # Generate unique fictional email
         email = f"cliente{id_cliente:05d}@example.com"
 
-        # Generate place of residence
+        # Place of residence; a city belongs to one country only
         localidade = fake.city()
+        for _ in range(50):
+            if city_country.setdefault(localidade, country) == country:
+                break
+            localidade = fake.city()
+        else:
+            raise ValueError("Could not find a city unique to a country")
+
+        if id_cliente in localidade_variation_ids:
+            localidade = localidade.upper()
 
         clientes.append(
             {
@@ -187,6 +218,17 @@ def generate_clientes() -> None:
         index=False,
         encoding=config["project"]["encoding"],
     )
+
+    seed_dir = PROJECT_ROOT / "config" / "reference"
+    seed_dir.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(
+        sorted(city_country.items()), columns=["cidade", "pais"]
+    ).to_csv(
+        seed_dir / "cidade_pais.csv",
+        index=False,
+        encoding=config["project"]["encoding"],
+    )
+    print(f"Seed written: {seed_dir / 'cidade_pais.csv'}")
 
     print("CSV generated successfully")
     print(f"File: {output_path}")

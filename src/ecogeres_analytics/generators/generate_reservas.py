@@ -391,24 +391,22 @@ def generate_reservas() -> None:
     ].to_numpy()
 
     # --------------------------------------------------
-    # Prepare customer eligibility
+    # Select active customers and assign frequencies
     # --------------------------------------------------
 
-    # Randomize customers before sorting to avoid
-    # systematic preference for lower customer IDs
+    # Active customers are drawn at random among those old enough
+    # to book for a minimum number of days. Activity and recurrence
+    # must not depend on age.
 
-    shuffled_customers = rng.permutation(customer_ids)
+    min_days_active = rules.get("min_days_eligible_for_activity", 90)
+    min_days_recurrent = rules.get("min_days_eligible_for_recurrence", 365)
 
-    # Prioritize customers eligible from earlier dates
-
-    ordered_customers = sorted(
-        shuffled_customers,
-        key=lambda customer_id: (
-            eligibility_dates[int(customer_id)]
-        ),
-    )
-
-    # Keep exactly the required number of active customers
+    days_eligible = {
+        int(customer_id): (
+            snapshot_date - eligibility_dates[int(customer_id)]
+        ).days
+        for customer_id in customer_ids
+    }
 
     positive_frequencies = [
         frequency
@@ -418,26 +416,69 @@ def generate_reservas() -> None:
 
     active_customer_count = len(positive_frequencies)
 
-    active_customers = ordered_customers[
-        :active_customer_count
+    active_pool = [
+        customer_id
+        for customer_id, days in days_eligible.items()
+        if days >= min_days_active
     ]
 
-    # --------------------------------------------------
-    # Assign frequencies to eligible customers
-    # --------------------------------------------------
+    if len(active_pool) < active_customer_count:
+        raise ValueError(
+            "Not enough customers eligible to be active"
+        )
 
-    # Higher frequencies are assigned first to customers
-    # with broader eligibility windows
+    active_customers = [
+        int(customer_id)
+        for customer_id in rng.choice(
+            active_pool,
+            size=active_customer_count,
+            replace=False,
+        )
+    ]
 
-    positive_frequencies.sort(reverse=True)
+    # Every active customer starts with one booking; recurrent
+    # frequencies (2+) go to randomly chosen, long-eligible customers.
 
     remaining_bookings = {
-        int(customer_id): frequency
-        for customer_id, frequency in zip(
-            active_customers,
-            positive_frequencies,
-        )
+        customer_id: 1 for customer_id in active_customers
     }
+
+    recurrent_frequencies = [
+        frequency
+        for frequency in positive_frequencies
+        if frequency >= 2
+    ]
+
+    recurrent_pool = [
+        customer_id
+        for customer_id in active_customers
+        if days_eligible[customer_id] >= min_days_recurrent
+    ]
+
+    if len(recurrent_pool) < len(recurrent_frequencies):
+        raise ValueError(
+            "Not enough customers eligible to be recurrent"
+        )
+
+    recurrent_customers = rng.choice(
+        recurrent_pool,
+        size=len(recurrent_frequencies),
+        replace=False,
+    )
+
+    for customer_id, frequency in zip(
+        recurrent_customers,
+        rng.permutation(recurrent_frequencies),
+    ):
+        remaining_bookings[int(customer_id)] = int(frequency)
+
+    if (
+        sum(remaining_bookings.values())
+        != status_distribution["concluida"]
+    ):
+        raise ValueError(
+            "Customer frequencies do not match completed bookings"
+        )
 
     # --------------------------------------------------
     # Assign completed bookings to customers
@@ -598,6 +639,15 @@ def generate_reservas() -> None:
         for value in participant_weights.values()
     ])
 
+    # Unequal offer popularity (log-normal), separate RNG stream
+    popularity_rng = np.random.default_rng(seed + 1)
+    offer_popularity = {}
+    for offer_type, offer_ids in offers_by_type.items():
+        raw = popularity_rng.lognormal(
+            mean=0.0, sigma=1.0, size=len(offer_ids)
+        )
+        offer_popularity[offer_type] = raw / raw.sum()
+
     selected_offers = []
     selected_participants = []
 
@@ -613,7 +663,8 @@ def generate_reservas() -> None:
         )
 
         id_oferta = int(rng.choice(
-            offers_by_type[offer_type]
+            offers_by_type[offer_type],
+            p=offer_popularity[offer_type],
         ))
 
         capacity = capacity_by_offer[id_oferta]
