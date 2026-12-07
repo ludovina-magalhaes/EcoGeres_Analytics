@@ -1,10 +1,10 @@
 [project]
 name = "ecogeres-analytics"
 version = "0.1.0"
-description = "Add your description here"
+description = "Plataforma de Analytics Engineering para turismo sustentável na Peneda-Gerês (projeto de portefólio, dados sintéticos)"
 readme = "README.md"
 authors = [
-    { name = "Seu Nome", email = "seu-emailgmail.com" }
+    { name = "O TEU NOME", email = "o-teu-email@exemplo.com" }
 ]
 requires-python = ">=3.12"
 dependencies = [
