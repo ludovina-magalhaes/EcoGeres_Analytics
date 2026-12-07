@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Plataforma de Analytics Engineering para turismo sustentável na Peneda-Gerês (projeto de portefólio, dados sintéticos)"
 readme = "README.md"
 authors = [
-    { name = "O TEU NOME", email = "o-teu-email@exemplo.com" }
+    { name = "Ludovina", email = "lagmagalhaes@gmail.com" }
 ]
 requires-python = ">=3.12"
 dependencies = [
