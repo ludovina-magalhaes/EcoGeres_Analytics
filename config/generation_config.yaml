@@ -1,6 +1,9 @@
-# EcoGeres Analytics Platform
-# Synthetic data generation configuration
+# ==================================================
+# Project: EcoGeres Analytics Platform
+# Description: Synthetic data generation configuration
+# ==================================================
 
+# General project configuration
 project:
   name: EcoGeres Analytics
   seed: 42
@@ -8,11 +11,13 @@ project:
   encoding: utf-8
   output_directory: data/raw
 
+# Analysis period
 period:
   start_date: "2023-01-01"
   end_date: "2025-12-31"
   snapshot_date: "2025-11-30"
 
+# Dataset volumes
 volumes:
   clientes: 4500
   operadores: 60
@@ -24,8 +29,13 @@ volumes:
   reservas: 8000
   avaliacoes: 2400
 
+# Business rules
 business:
   commission_rate: 0.15
+
+# ==================================================
+# CLIENTES
+# ==================================================
 
 clientes:
   countries:
@@ -85,4 +95,340 @@ clientes:
   gender:
     feminino: 0.50
     masculino: 0.47
-    null_rate: 0.03  
+    null_rate: 0.03
+
+# ==================================================
+# OPERADORES
+# ==================================================
+
+operadores:
+  municipalities:
+    - name: Terras de Bouro
+      count: 20
+
+    - name: Montalegre
+      count: 12
+
+    - name: Arcos de Valdevez
+      count: 10
+
+    - name: Ponte da Barca
+      count: 10
+
+    - name: Melgaço
+      count: 8
+
+  phone_format_variation_rate: 0.05
+
+
+# ==================================================
+# OFERTAS
+# ==================================================
+
+ofertas:
+  activities:
+    - category: Caminhada guiada
+      count: 60
+      min_price: 10
+      max_price: 45
+
+    - category: Observação de fauna e flora
+      count: 40
+      min_price: 15
+      max_price: 60
+
+    - category: Canoagem
+      count: 35
+      min_price: 20
+      max_price: 65
+
+    - category: Passeio a cavalo
+      count: 25
+      min_price: 25
+      max_price: 85
+
+    - category: Canyoning
+      count: 25
+      min_price: 40
+      max_price: 100
+
+    - category: Experiência gastronómica
+      count: 30
+      min_price: 20
+      max_price: 80
+
+    - category: Visita cultural
+      count: 25
+      min_price: 8
+      max_price: 35
+
+  accommodations:
+    - category: Casa de turismo rural
+      count: 48
+      min_price: 35
+      max_price: 120
+
+    - category: Alojamento local
+      count: 48
+      min_price: 25
+      max_price: 90
+
+    - category: Bungalow
+      count: 24
+      min_price: 30
+      max_price: 100
+
+    - category: Hotel
+      count: 24
+      min_price: 45
+      max_price: 150
+
+    - category: Parque de campismo
+      count: 16
+      min_price: 10
+      max_price: 30  
+
+      # ==================================================
+# OFERTAS
+# ==================================================
+
+ofertas:
+  activities:
+    - category: Caminhada guiada
+      count: 60
+      min_price: 10
+      max_price: 45
+
+    - category: Observação de fauna e flora
+      count: 40
+      min_price: 15
+      max_price: 60
+
+    - category: Canoagem
+      count: 35
+      min_price: 20
+      max_price: 65
+
+    - category: Passeio a cavalo
+      count: 25
+      min_price: 25
+      max_price: 85
+
+    - category: Canyoning
+      count: 25
+      min_price: 40
+      max_price: 100
+
+    - category: Experiência gastronómica
+      count: 30
+      min_price: 20
+      max_price: 80
+
+    - category: Visita cultural
+      count: 25
+      min_price: 8
+      max_price: 35
+
+  accommodations:
+    - category: Casa de turismo rural
+      count: 48
+      min_price: 35
+      max_price: 120
+
+    - category: Alojamento local
+      count: 48
+      min_price: 25
+      max_price: 90
+
+    - category: Bungalow
+      count: 24
+      min_price: 30
+      max_price: 100
+
+    - category: Hotel
+      count: 24
+      min_price: 45
+      max_price: 150
+
+    - category: Parque de campismo
+      count: 16
+      min_price: 10
+      max_price: 30
+
+# ==================================================
+# ATIVIDADES
+# ==================================================
+
+atividades:
+  difficulty:
+    facil: 120
+    moderado: 84
+    dificil: 36
+
+  duration_step: 15
+
+  categories:
+    Caminhada guiada:
+      min_duration: 60
+      max_duration: 360
+      min_group: 8
+      max_group: 20
+      difficulty_distribution:
+        facil: 20
+        moderado: 25
+        dificil: 15
+
+    Observação de fauna e flora:
+      min_duration: 60
+      max_duration: 180
+      min_group: 4
+      max_group: 12
+      difficulty_distribution:
+        facil: 25
+        moderado: 15
+        dificil: 0
+
+    Canoagem:
+      min_duration: 60
+      max_duration: 180
+      min_group: 4
+      max_group: 16
+      difficulty_distribution:
+        facil: 10
+        moderado: 15
+        dificil: 10
+
+    Passeio a cavalo:
+      min_duration: 45
+      max_duration: 180
+      min_group: 2
+      max_group: 8
+      difficulty_distribution:
+        facil: 10
+        moderado: 15
+        dificil: 0
+
+    Canyoning:
+      min_duration: 120
+      max_duration: 360
+      min_group: 4
+      max_group: 10
+      difficulty_distribution:
+        facil: 0
+        moderado: 14
+        dificil: 11
+
+    Experiência gastronómica:
+      min_duration: 60
+      max_duration: 180
+      min_group: 4
+      max_group: 20
+      difficulty_distribution:
+        facil: 30
+        moderado: 0
+        dificil: 0
+
+    Visita cultural:
+      min_duration: 45
+      max_duration: 120
+      min_group: 6
+      max_group: 25
+      difficulty_distribution:
+        facil: 25
+        moderado: 0
+        dificil: 0
+
+
+# ==================================================
+# ALOJAMENTOS
+# ==================================================
+
+alojamentos:
+  categories:
+    Casa de turismo rural:
+      min_capacity: 2
+      max_capacity: 12
+      breakfast_probability: 0.40
+
+    Alojamento local:
+      min_capacity: 2
+      max_capacity: 8
+      breakfast_probability: 0.20
+
+    Bungalow:
+      min_capacity: 2
+      max_capacity: 6
+      breakfast_probability: 0.10
+
+    Hotel:
+      min_capacity: 1
+      max_capacity: 4
+      breakfast_probability: 0.85
+
+    Parque de campismo:
+      min_capacity: 1
+      max_capacity: 6
+      breakfast_probability: 0.05
+
+# ==================================================
+# OFERTA_PRATICA
+# ==================================================
+
+oferta_pratica:
+
+  adoption_rate: 0.85
+
+  distribution:
+    0: 60
+    1: 50
+    2: 80
+    3: 90
+    4: 80
+    5: 40
+
+  eligible_practices:
+
+    atividade:
+      - 5
+      - 6
+      - 7
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 17
+      - 18
+      - 19
+      - 20
+      - 22
+      - 23
+      - 24
+      - 25
+
+    alojamento:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 17
+      - 18
+      - 19
+      - 20
+      - 21
+      - 22      
