@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: raw
+    database: ecogeres-analytics
+    schema: raw
+    description: "Dados originais carregados do CSV. Tudo STRING. Nunca se altera."
+    tables:
+      - name: clientes
+      - name: operadores
+      - name: ofertas
+      - name: atividades
+      - name: alojamentos
+      - name: praticas_sustentaveis
+      - name: oferta_pratica
+      - name: reservas
+      - name: avaliacoes
