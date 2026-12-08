@@ -194,3 +194,7 @@ logs/
 # Dados gerados (reproduziveis via seed + codigo); manter a pasta com .gitkeep
 data/raw/*
 !data/raw/.gitkeep
+
+# dbt
+dbt/logs/
+dbt/ecogeres/logs/
