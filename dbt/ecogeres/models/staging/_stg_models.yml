@@ -94,3 +94,51 @@ models:
               arguments:
                 to: ref('stg_operadores')
                 field: id_operador
+
+  - name: stg_atividades
+    description: 'Detalhes das ofertas do tipo atividade (subtipo de stg_ofertas, relação 1:1 pelo id_oferta). Coerência com o supertipo verificada pelo teste singular assert_subtipos_coerentes_com_tipo_oferta.'
+    columns:
+      - name: id_oferta
+        description: 'Chave primária e FK para stg_ofertas (só ofertas do tipo atividade).'
+        data_tests:
+          - not_null
+          - unique
+      - name: nivel_dificuldade
+        description: 'facil, moderado ou dificil.'
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['facil', 'moderado', 'dificil']
+      - name: duracao_minutos
+        description: 'Duração em minutos (renomeada de duracao). Unidade deduzida do intervalo 45-360, a confirmar no gerador.'
+        data_tests:
+          - not_null
+      - name: grupo_maximo
+        description: 'Número máximo de participantes.'
+        data_tests:
+          - not_null
+
+  - name: stg_alojamentos
+    description: 'Detalhes das ofertas do tipo alojamento (subtipo de stg_ofertas, relação 1:1 pelo id_oferta).'
+    columns:
+      - name: id_oferta
+        description: 'Chave primária e FK para stg_ofertas (só ofertas do tipo alojamento).'
+        data_tests:
+          - not_null
+          - unique
+      - name: tipo_acomodacao
+        description: 'Rótulo de apresentação. Mantém as maiúsculas originais.'
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Alojamento local', 'Bungalow', 'Casa de turismo rural', 'Hotel', 'Parque de campismo']
+      - name: capacidade
+        description: 'Número máximo de hóspedes.'
+        data_tests:
+          - not_null
+      - name: inclui_pequeno_almoco
+        description: 'BOOL convertido do texto True/False.'
+        data_tests:
+          - not_null
