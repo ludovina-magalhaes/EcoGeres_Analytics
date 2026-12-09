@@ -18,8 +18,6 @@ O objetivo é construir um pipeline ELT completo e testado, desde a geração do
 | Power BI | ⏳ Por fazer |
 
 ## Arquitetura
-
-```mermaid
 flowchart LR
     A[Geradores Python<br/>Faker, numpy, seed 42] --> B[CSV<br/>data/raw]
     B --> C[(BigQuery<br/>raw)]
@@ -32,7 +30,7 @@ flowchart LR
         E
         F
     end
-```
+
 
 | Camada | Materialização | Responsabilidade |
 | --- | --- | --- |
