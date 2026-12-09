@@ -52,4 +52,25 @@ models:
       - name: localidade
         description: "Localidade do operador, sem correspondência no seed cidade_pais."
         data_tests:
-          - not_null          
+          - not_null  
+
+
+  - name: dim_clientes
+    description: "Clientes, um registo por cliente. Localidade canónica e país do seed cidade_pais. Sem nome nem email (minimização de dados)."
+    columns:
+      - name: id_cliente
+        description: "Chave da dimensão."
+        data_tests:
+          - unique
+          - not_null
+      - name: genero
+        data_tests:
+          - not_null
+      - name: localidade
+        description: "Nome canónico do seed; o original do staging se não houver correspondência."
+        data_tests:
+          - not_null
+      - name: pais
+        description: "País do seed. NULL indica uma localidade sem correspondência no seed."
+        data_tests:
+          - not_null                  
