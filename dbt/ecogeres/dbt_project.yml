@@ -7,7 +7,7 @@ profile: 'ecogeres'
 model-paths: ["models"]
 analysis-paths: ["analyses"]
 test-paths: ["tests"]
-seed-paths: ["seeds"]
+seed-paths: ["seeds", "../../config/reference"]
 macro-paths: ["macros"]
 snapshot-paths: ["snapshots"]
 
@@ -26,3 +26,17 @@ models:
     marts:
       +materialized: table
       +schema: marts
+
+seeds:
+  ecogeres:
+    +schema: raw
+    cidade_pais:
+      +column_types:
+        cidade: string
+        pais: string
+
+vars:
+  comissao_plataforma: 0.15
+  data_corte: '2025-11-30'
+  data_inicio: '2023-01-01'
+  data_fim: '2025-12-31'
