@@ -220,3 +220,42 @@ models:
           - accepted_values:
               arguments:
                 values: ['concluida', 'cancelada', 'confirmada']
+
+  - name: stg_avaliacoes
+    description: 'Avaliações limpas e tipadas. Grain: uma linha por avaliação. Sem id_reserva: liga-se à reserva só por (id_cliente, id_oferta), verificado por dois testes singulares.'
+    columns:
+      - name: id_avaliacao
+        description: 'Chave primária da avaliação.'
+        data_tests:
+          - not_null
+          - unique
+      - name: id_cliente
+        description: 'FK para stg_clientes.'
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_clientes')
+                field: id_cliente
+      - name: id_oferta
+        description: 'FK para stg_ofertas.'
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_ofertas')
+                field: id_oferta
+      - name: nota
+        description: 'Nota de 1 a 5.'
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+      - name: comentario
+        description: 'Texto livre. NULL quando o cliente não comentou (840 casos, cerca de um terço em cada nota). Mantido NULL de propósito.'
+      - name: data_avaliacao
+        description: 'Data da avaliação, sempre depois da experiência e até 30/11/2025.'
+        data_tests:
+          - not_null
