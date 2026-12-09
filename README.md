@@ -1,28 +1,51 @@
-# EcoGerês Analytics
+# 🚀 Construindo Projetos de Dados do Zero
 
-Projeto de portefólio de Analytics Engineering: marketplace fictício de turismo
-sustentável na Peneda-Gerês (Terras de Bouro, Montalegre, Ponte da Barca,
-Arcos de Valdevez, Melgaço).
+Bem-vindo(a) ao repositório **Mentoria em Dados**! 🎉 Este espaço foi criado para ajudar mentorados a iniciarem seus primeiros projetos na área de dafos e desenvolverem um portfólio real, aplicável em situações do dia a dia.
 
-**Dados:** 100% sintéticos, gerados por código (Python, Faker, numpy, seed 42).
-O modelo conceptual (9 tabelas, 43 colunas) é inspirado num case de formação;
-os dados são gerados de raiz e não derivam dele.
+Aqui você encontrará códigos, exemplos práticos e desafios para aprimorar suas habilidades. 📚🔥
 
-## Reproduzir
+---
+
+## 📌 Objetivo
+Este repositório tem como principal objetivo fornecer um guia prático para quem deseja trabalhar na área de dados de forma aplicada, criando projetos que podem ser usados profissionalmente.
+
+Seja você um(a) iniciante absoluto(a) ou alguém que já possui algum conhecimento e quer estruturar melhor seus projetos, este material é para você! ✅
+
+---
+
+### 📥 Clonando o Repositório
+Para baixar os arquivos para sua máquina, abra o terminal e digite:
+
 ```bash
-uv sync
-uv run python -m ecogeres_analytics.generators.run_all
-uv run pytest
+git clone https://github.com/NaraGuimma/mentoria_dados.git
+cd mentoria_dados
 ```
 
-## Estrutura
-- `config/generation_config.yaml` — parâmetros de geração
-- `config/reference/cidade_pais.csv` — seed cidade-país (para o dbt)
-- `src/ecogeres_analytics/generators/` — um gerador por tabela
-- `src/ecogeres_analytics/validation/` — registo das imperfeições
-- `tests/` — testes de integridade e qualidade dos dados
-- `docs/` — dicionário de dados e registo de imperfeições
+---
 
-## Pipeline previsto
-CSV → BigQuery (raw, staging, core, marts) → dbt Core → Power BI.
-Estado atual: geração e validação dos dados concluídas.
+## 📚 Recursos Extras
+Além dos códigos, disponibilizamos materiais extras para aprofundar seus conhecimentos:
+- [Documentação oficial do Python](https://docs.python.org/3/)
+- [Curso gratuito de Python](https://www.w3schools.com/python/)
+- [Curso de SQL gratuito](https://www.w3schools.com/sql/default.asp)
+- [Medium Nara](https://medium.com/@nara.guimaraes)
+
+---
+
+## 🤝 Contribuição
+Este repositório é um projeto colaborativo! Se você deseja contribuir:
+1. Faça um fork 🍴 do repositório.
+2. Crie uma branch (`git checkout -b minha-contribuicao`).
+3. Faça suas alterações e commit (`git commit -m "Minha melhoria"`).
+4. Envie para análise (`git push origin minha-contribuicao`).
+5. Abra um Pull Request. 🚀
+
+---
+
+## 📝 Licença
+Este projeto está licenciado sob a licença MIT. Sinta-se livre para usar, modificar e compartilhar! 🎉
+
+---
+
+📌 **Comece hoje mesmo e construa seu portfólio com Python!** 🏆💻🔥
+
