@@ -176,3 +176,47 @@ models:
               arguments:
                 to: ref('stg_praticas_sustentaveis')
                 field: id_pratica
+
+  - name: stg_reservas
+    description: 'Reservas limpas e tipadas. Grain: uma linha por reserva. Base da futura tabela de factos. valor_reserva e idade calculam-se no core.'
+    columns:
+      - name: id_reserva
+        description: 'Chave primária da reserva.'
+        data_tests:
+          - not_null
+          - unique
+      - name: id_cliente
+        description: 'FK para stg_clientes.'
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_clientes')
+                field: id_cliente
+      - name: id_oferta
+        description: 'FK para stg_ofertas.'
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_ofertas')
+                field: id_oferta
+      - name: data_reserva
+        description: 'Data em que o cliente reservou. Base do cálculo da idade no core.'
+        data_tests:
+          - not_null
+      - name: data_experiencia
+        description: 'Data em que a experiência acontece. É a esta data que se aplica a data de corte de 30/11/2025.'
+        data_tests:
+          - not_null
+      - name: qtd_pessoas
+        description: 'Número de pessoas (1 a 8). No core: valor_reserva = preco x qtd_pessoas.'
+        data_tests:
+          - not_null
+      - name: estado
+        description: 'concluida (elegível para receita), cancelada ou confirmada (experiência futura, dezembro de 2025).'
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['concluida', 'cancelada', 'confirmada']
