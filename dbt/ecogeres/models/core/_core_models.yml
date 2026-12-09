@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: dim_datas
+    description: "Dimensão de datas gerada, um registo por dia, de var data_inicio a var data_fim. Role-playing: data de reserva, de experiência e de avaliação."
+    columns:
+      - name: data
+        description: "Dia. Chave da dimensão."
+        data_tests:
+          - unique
+          - not_null
+      - name: dia_semana_iso
+        description: "1 = segunda-feira, 7 = domingo."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5, 6, 7]
+                quote: false
+      - name: is_fim_de_semana
+        description: "Verdadeiro ao sábado e ao domingo."
+        data_tests:
+          - not_null
+      - name: is_apos_corte
+        description: "Verdadeiro para dias depois de var data_corte (experiências futuras)."
+        data_tests:
+          - not_null
