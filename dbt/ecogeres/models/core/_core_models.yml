@@ -74,3 +74,25 @@ models:
         description: "País do seed. NULL indica uma localidade sem correspondência no seed."
         data_tests:
           - not_null                  
+  - name: dim_ofertas
+    description: Ofertas, um registo por oferta. Subtipos achatados e número de práticas sustentáveis. Sem descricao (minimização).
+    columns:
+      - name: id_oferta
+        description: Chave da dimensão.
+        data_tests:
+          - unique
+          - not_null
+      - name: tipo_oferta
+        data_tests:
+          - not_null
+      - name: id_operador
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_operadores')
+                field: id_operador
+      - name: n_praticas
+        description: Número de práticas sustentáveis da oferta, 0 se não tiver nenhuma.
+        data_tests:
+          - not_null
