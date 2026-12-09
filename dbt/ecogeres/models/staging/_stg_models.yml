@@ -30,3 +30,33 @@ models:
         description: "Localidade com TRIM. Os 90 valores em maiúsculas são resolvidos no core."
         data_tests:
           - not_null
+
+  - name: stg_operadores
+    description: "Operadores turísticos parceiros, limpos e tipados. Uma linha por operador (1:1 com raw.operadores). Telefone normalizado para E.164."
+    columns:
+      - name: id_operador
+        description: "Chave primária do operador."
+        data_tests:
+          - not_null
+          - unique
+      - name: nome_comercial
+        description: "Nome comercial, sem espaços nas pontas."
+        data_tests:
+          - not_null
+      - name: nipc
+        description: "NIPC fictício de 9 dígitos. Fica STRING para manter os zeros à esquerda."
+        data_tests:
+          - not_null
+          - unique
+      - name: telefone
+        description: "Telefone em E.164 (+351 seguido de 9 dígitos, sem espaços). Formato verificado pelo teste singular assert_stg_operadores_telefone_e164."
+        data_tests:
+          - not_null
+      - name: email
+        description: "Email em minúsculas."
+        data_tests:
+          - not_null
+      - name: localidade
+        description: "Concelho do operador, sem espaços nas pontas."
+        data_tests:
+          - not_null
