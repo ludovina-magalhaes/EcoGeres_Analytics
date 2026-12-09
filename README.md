@@ -224,7 +224,6 @@ Python · Faker · NumPy · Pandas · uv · Google BigQuery · dbt Core · SQL �
 
 ## Próximos passos
 
-- [x] Core: modelo em estrela, regras de negócio e localidade canónica a partir do seed `cidade_pais`
 - [ ] Marts: tabelas agregadas por KPI, prontas para o Power BI (receita mensal, desempenho por operador, avaliações por prática)
 - [ ] Documentação dbt (`dbt docs`) e lineage
 - [ ] Modelo semântico e dashboards em Power BI
