@@ -24,3 +24,32 @@ models:
         description: "Verdadeiro para dias depois de var data_corte (experiências futuras)."
         data_tests:
           - not_null
+
+  - name: dim_praticas
+    description: "Práticas sustentáveis, um registo por prática."
+    columns:
+      - name: id_pratica
+        description: "Chave da dimensão."
+        data_tests:
+          - unique
+          - not_null
+      - name: nome_pratica
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_operadores
+    description: "Operadores turísticos, um registo por operador. Sem NIPC, telefone nem email (minimização de dados)."
+    columns:
+      - name: id_operador
+        description: "Chave da dimensão."
+        data_tests:
+          - unique
+          - not_null
+      - name: nome_comercial
+        data_tests:
+          - not_null
+      - name: localidade
+        description: "Localidade do operador, sem correspondência no seed cidade_pais."
+        data_tests:
+          - not_null          
