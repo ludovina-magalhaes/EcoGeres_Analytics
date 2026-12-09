@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_clientes
+    description: "Clientes do marketplace, limpos e tipados. Uma linha por cliente (1:1 com raw.clientes). Localidade só com TRIM: o nome canónico vem do seed cidade_pais no core."
+    columns:
+      - name: id_cliente
+        description: "Chave primária do cliente."
+        data_tests:
+          - not_null
+          - unique
+      - name: nome
+        description: "Nome completo, sem espaços nas pontas."
+      - name: email
+        description: "Email em minúsculas."
+        data_tests:
+          - not_null
+      - name: data_nascimento
+        description: "Data de nascimento (DATE). A idade calcula-se no core, na data da reserva."
+        data_tests:
+          - not_null
+      - name: genero
+        description: "feminino, masculino ou nao_informado (NULL ou vazio no raw)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['feminino', 'masculino', 'nao_informado']
+      - name: localidade
+        description: "Localidade com TRIM. Os 90 valores em maiúsculas são resolvidos no core."
+        data_tests:
+          - not_null
