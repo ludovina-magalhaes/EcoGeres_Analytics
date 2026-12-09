@@ -13,7 +13,7 @@ O objetivo é construir um pipeline ELT completo e testado, desde a geração do
 | Geração de dados sintéticos | ✅ Concluída |
 | Ingestão para BigQuery (raw) | ✅ Concluída |
 | dbt: camada staging | ✅ Concluída (9 modelos, 69 testes) |
-| dbt: camada core | ⏳ Em curso |
+| dbt: camada core | ✅ Concluída (8 modelos, 52 testes, 1 seed) |
 | dbt: camada marts | ⏳ Por fazer |
 | Power BI | ⏳ Por fazer |
 
@@ -25,8 +25,8 @@ O objetivo é construir um pipeline ELT completo e testado, desde a geração do
 | --- | --- | --- |
 | raw | tabelas (carga Python) | Dados tal como foram gerados, tudo em STRING, sem transformações |
 | staging | views | Limpeza e tipagem, 1:1 com a fonte. Sem joins nem regras de negócio |
-| core | tabelas | Regras de negócio, joins e cálculos (valor da reserva, receita, idade) |
-| marts | tabelas | Modelo em estrela para consumo no Power BI |
+| core | tabelas | Modelo em estrela (factos e dimensões) com as regras de negócio, joins e cálculos (valor da reserva, receita, idade) |
+| marts | tabelas | Tabelas agregadas por KPI, prontas para o Power BI |
 
 Todos os datasets ficam na região EU, num projeto Google Cloud em modo sandbox (sem faturação).
 
@@ -41,7 +41,7 @@ Todos os datasets ficam na região EU, num projeto Google Cloud em modo sandbox 
 | alojamentos | 160 | Detalhes das ofertas do tipo alojamento |
 | praticas_sustentaveis | 25 | Catálogo de práticas sustentáveis |
 | oferta_pratica | 1 000 | Ligação N:N entre ofertas e práticas |
-| reservas | 8 000 | Reservas (base da futura tabela de factos) |
+| reservas | 8 000 | Reservas (base da `fct_reservas`) |
 | avaliacoes | 2 400 | Avaliações de clientes |
 | **Total** | **16 785** | |
 
@@ -78,7 +78,7 @@ Cada modelo segue o mesmo padrão: uma CTE lê a fonte com `source()` e outra li
 | stg_reservas | Datas convertidas para `DATE`. Mantém os três estados (concluida, cancelada, confirmada) |
 | stg_avaliacoes | Comentário ausente mantido como NULL, para não distorcer contagens nem análises de texto |
 
-### Testes de qualidade
+### Testes de qualidade do staging
 
 **69 testes dbt**, todos a passar:
 
@@ -96,15 +96,57 @@ Cada modelo segue o mesmo padrão: uma CTE lê a fonte com `source()` e outra li
 
 Resultado de `dbt build --select path:models/staging`: **78 de 78 com sucesso** (9 modelos e 69 testes).
 
+## Camada core
+
+Modelo dimensional em estrela, materializado em tabelas no dataset `core`. O desenho completo e a justificação de cada decisão estão em [`docs/decisoes_core.md`](docs/decisoes_core.md).
+
+| Tabela | Grain (uma linha por...) | Linhas |
+| --- | --- | ---: |
+| fct_reservas | reserva, em todos os estados | 8 000 |
+| fct_avaliacoes | avaliação | 2 400 |
+| dim_clientes | cliente | 4 500 |
+| dim_ofertas | oferta, com os subtipos achatados | 400 |
+| dim_operadores | operador | 60 |
+| dim_praticas | prática sustentável | 25 |
+| bridge_oferta_pratica | par oferta-prática (N:N) | 1 000 |
+| dim_datas | dia, de 2023 a 2025 | 1 096 |
+
+Principais decisões:
+
+- **Todas as reservas no facto**, com o flag `is_elegivel`. A receita estimada só conta nas concluídas e é 0, e não NULL, nas restantes: com NULL, uma média por reserva dividiria só pelas concluídas sem o dizer.
+- **Dinheiro em `NUMERIC`** e sem arredondamentos linha a linha, para os totais reconciliarem ao cêntimo.
+- **Agregar antes de juntar.** O `n_praticas` da `dim_ofertas` é calculado sobre a bridge já agrupada por oferta, para não multiplicar linhas (fan-out).
+- **Localidade canónica** a partir do seed `cidade_pais`, com fonte única em `config/reference/` partilhada com o gerador. O `LEFT JOIN` e o teste `not_null` no país garantem que nenhum cliente se perde: há 90 localidades corrigidas e cobertura de 100% dos clientes.
+- **`id_operador` também nos factos**, para o Power BI ficar em estrela e não em floco de neve.
+- **`dim_datas` gerada** com `GENERATE_DATE_ARRAY`, de `var('data_inicio')` a `var('data_fim')`. Tem anos civis completos e serve as três datas dos factos (reserva, experiência e avaliação).
+- **Minimização de dados.** O nome e o email dos clientes, o NIPC, o telefone e o email dos operadores e a descrição das ofertas ficam no staging.
+
+### Testes de qualidade do core
+
+**52 testes**, todos a passar: 49 genéricos (incluindo `relationships` de cada facto para cada dimensão, a `dim_datas` incluída) e 3 singulares:
+
+| Teste | Regra |
+| --- | --- |
+| `assert_bridge_oferta_pratica_chave_unica` | Cada par oferta-prática aparece uma só vez |
+| `assert_fct_reservas_receita_reconcilia` | Receita estimada total = valor das reservas concluídas × comissão |
+| `assert_fct_avaliacoes_ate_data_corte` | Nenhuma avaliação depois da data de corte |
+
+Resultado de `dbt build --select path:models/core`: **60 de 60 com sucesso** (8 modelos e 52 testes).
+
+### Descobertas
+
+- As práticas sustentáveis estão confundidas com o tipo de oferta: os alojamentos têm 3 a 5 práticas e as atividades 0 a 3. A correlação entre práticas e nota tem de ser analisada dentro de cada tipo.
+- 43 das 400 ofertas não têm avaliações. Os rankings dos marts vão precisar de um número mínimo de avaliações.
+
 ## Regras de negócio
 
-Definidas para o core e os marts:
+Implementadas no core, com as constantes definidas como `vars` no `dbt_project.yml`:
 
 - Uma reserva é elegível para receita quando o estado é `concluida`.
 - O preço é por pessoa: `valor_reserva = preco × qtd_pessoas`.
-- Receita estimada = `valor_reserva × 15%` (comissão, definida como variável dbt).
-- Data de corte: 30/11/2025, aplicada à `data_experiencia`. As reservas `confirmada` correspondem a experiências de dezembro de 2025.
-- A idade do cliente é calculada no core, na data da reserva.
+- Receita estimada = `valor_reserva × 15%` (var `comissao_plataforma`).
+- Data de corte: 30/11/2025 (var `data_corte`), aplicada à `data_experiencia`. As reservas `confirmada` correspondem a experiências de dezembro de 2025.
+- A idade do cliente é calculada na data da reserva, com correção do aniversário: o `DATE_DIFF` em anos conta mudanças de ano, não anos completos.
 
 ## Como reproduzir
 
@@ -141,10 +183,11 @@ O dbt usa um `profiles.yml` próprio, fora do repositório, com autenticação `
 export DBT_PROFILES_DIR=~/.dbt-ecogeres
 cd dbt/ecogeres
 uv run dbt debug
-uv run dbt build --select path:models/staging
+uv run dbt seed
+uv run dbt build --select path:models/staging path:models/core
 ```
 
-A macro `generate_schema_name` garante que os modelos são criados nos datasets `staging`, `core` e `marts`, e não em `staging_staging`.
+O `dbt seed` carrega `config/reference/cidade_pais.csv` para o dataset `raw`. É o mesmo ficheiro que o gerador Python usa. A macro `generate_schema_name` garante que os modelos são criados nos datasets `staging`, `core` e `marts`, e não em `staging_staging`.
 
 ## Estrutura do repositório
 
@@ -158,10 +201,13 @@ EcoGeres_Analytics/
 │   ├── dbt_project.yml
 │   ├── macros/generate_schema_name.sql
 │   ├── models/staging/              # 9 modelos, _sources.yml e _stg_models.yml
-│   └── tests/                       # 6 testes singulares
+│   ├── models/core/                 # 5 dimensões, 1 bridge, 2 factos e _core_models.yml
+│   └── tests/                       # 9 testes singulares (6 staging, 3 core)
 ├── docs/
 │   ├── controlo_imperfeicoes.csv
-│   └── dicionario_dados.md
+│   ├── decisoes_core.md             # desenho e decisões da camada core
+│   ├── dicionario_dados.md
+│   └── img/                         # diagramas de arquitetura e modelo relacional
 ├── src/ecogeres_analytics/
 │   ├── generators/                  # um gerador por tabela e run_all.py
 │   ├── ingestion/load_raw.py        # carga para o BigQuery
@@ -178,7 +224,7 @@ Python · Faker · NumPy · Pandas · uv · Google BigQuery · dbt Core · SQL �
 
 ## Próximos passos
 
-- [ ] Core: integração das entidades, regras de negócio e localidade canónica a partir do seed `cidade_pais`
-- [ ] Marts: modelo em estrela (factos de reservas e avaliações, dimensões de cliente, oferta, operador, prática e calendário)
+- [x] Core: modelo em estrela, regras de negócio e localidade canónica a partir do seed `cidade_pais`
+- [ ] Marts: tabelas agregadas por KPI, prontas para o Power BI (receita mensal, desempenho por operador, avaliações por prática)
 - [ ] Documentação dbt (`dbt docs`) e lineage
 - [ ] Modelo semântico e dashboards em Power BI

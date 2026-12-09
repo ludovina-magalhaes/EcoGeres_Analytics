@@ -70,3 +70,4 @@ Desenho fechado a 2026-12-09. Fonte: modelos `stg_*` e seed `cidade_pais`.
 - **Práticas e tipo de oferta estão confundidos.** Alojamentos têm 3 a 5 práticas (40/80/40 ofertas); atividades têm 0 a 3 (60/50/80/50). Só o valor 3 existe nos dois tipos. No KPI 12, a correlação práticas-nota deve ser calculada dentro de cada tipo de oferta.
 - **As 60 ofertas sem práticas são todas atividades.**
 - **Localidades corrigidas pelo seed:** 90 clientes, o que confirma a opção B do staging.
+- **43 das 400 ofertas não têm avaliações.** Os rankings dos marts vão precisar de um número mínimo de avaliações.
