@@ -1,6 +1,6 @@
 # EcoGerês Analytics
 
-Projeto de portefólio de Analytics Engineering: um marketplace fictício de turismo sustentável no Parque Nacional da Peneda-Gerês (Terras de Bouro, Montalegre, Ponte da Barca, Arcos de Valdevez e Melgaço).
+Projeto de portefólio de Analytics Engineering: uma plataforma fictícia de turismo sustentável no Parque Nacional da Peneda-Gerês (Terras de Bouro, Montalegre, Ponte da Barca, Arcos de Valdevez e Melgaço).
 
 O objetivo é construir um pipeline ELT completo e testado, desde a geração dos dados até aos dashboards: Python, BigQuery, dbt Core e Power BI.
 
