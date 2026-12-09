@@ -18,19 +18,8 @@ O objetivo é construir um pipeline ELT completo e testado, desde a geração do
 | Power BI | ⏳ Por fazer |
 
 ## Arquitetura
-flowchart LR
-    A[Geradores Python<br/>Faker, numpy, seed 42] --> B[CSV<br/>data/raw]
-    B --> C[(BigQuery<br/>raw)]
-    C --> D[(staging<br/>views)]
-    D --> E[(core<br/>tabelas)]
-    E --> F[(marts<br/>estrela)]
-    F --> G[Power BI]
-    subgraph dbt Core
-        D
-        E
-        F
-    end
 
+![Arquitetura do pipeline](docs/img/arquitetura.svg)
 
 | Camada | Materialização | Responsabilidade |
 | --- | --- | --- |
