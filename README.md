@@ -56,6 +56,10 @@ Os dados incluem imperfeições controladas e documentadas em `docs/controlo_imp
 
 O dicionário de dados está em `docs/dicionario_dados.md`.
 
+## Modelo relacional
+
+![Modelo relacional](docs/img/modelo_relacional.svg)
+
 ## Camada staging
 
 Cada modelo segue o mesmo padrão: uma CTE lê a fonte com `source()` e outra limpa e tipa com `SAFE_CAST`. Uma conversão que falhe dá NULL, e os testes `not_null` impedem que isso passe despercebido.

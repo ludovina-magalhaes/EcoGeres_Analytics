@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="830" viewBox="0 0 880 830" font-family="Segoe UI, Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect x="0" y="0" width="880" height="830" rx="10" fill="#FFFFFF"/>
+<text x="30" y="34" font-size="16" font-weight="700" fill="#202124">Modelo relacional (camada staging)</text>
+<text x="30" y="54" font-size="11" fill="#5F6368">9 tabelas · 43 colunas · 16 785 registos</text>
+<g transform="translate(0,70)">
+<path d="M440,176 V250" fill="none" stroke="#5F6368" stroke-width="1.4"/>
+<path d="M330,292 H290 V202 H250" fill="none" stroke="#5F6368" stroke-width="1.4"/>
+<path d="M290,292 V362 H250" fill="none" stroke="#5F6368" stroke-width="1.4"/>
+<path d="M550,292 H590 V332 H630" fill="none" stroke="#5F6368" stroke-width="1.4"/>
+<path d="M740,196 V290" fill="none" stroke="#5F6368" stroke-width="1.4"/>
+<path d="M440,406 V480" fill="none" stroke="#5F6368" stroke-width="1.4"/>
+<path d="M250,542 H330" fill="none" stroke="#5F6368" stroke-width="1.4"/>
+<path d="M140,656 V700 H740 V636" fill="none" stroke="#5F6368" stroke-width="1.4"/>
+<path d="M550,380 H600 V562 H630" fill="none" stroke="#5F6368" stroke-width="1.4"/>
+<text x="448" y="194" font-size="11" font-weight="700" fill="#D93025">1</text>
+<text x="448" y="244" font-size="11" font-weight="700" fill="#D93025">N</text>
+<text x="318" y="286" font-size="11" font-weight="700" fill="#D93025">1</text>
+<text x="254" y="196" font-size="11" font-weight="700" fill="#D93025">0..1</text>
+<text x="254" y="356" font-size="11" font-weight="700" fill="#D93025">0..1</text>
+<text x="556" y="286" font-size="11" font-weight="700" fill="#D93025">1</text>
+<text x="618" y="326" font-size="11" font-weight="700" fill="#D93025">N</text>
+<text x="748" y="214" font-size="11" font-weight="700" fill="#D93025">1</text>
+<text x="748" y="284" font-size="11" font-weight="700" fill="#D93025">N</text>
+<text x="448" y="424" font-size="11" font-weight="700" fill="#D93025">1</text>
+<text x="448" y="474" font-size="11" font-weight="700" fill="#D93025">N</text>
+<text x="256" y="536" font-size="11" font-weight="700" fill="#D93025">1</text>
+<text x="318" y="536" font-size="11" font-weight="700" fill="#D93025">N</text>
+<text x="148" y="674" font-size="11" font-weight="700" fill="#D93025">1</text>
+<text x="748" y="654" font-size="11" font-weight="700" fill="#D93025">N</text>
+<text x="556" y="374" font-size="11" font-weight="700" fill="#D93025">1</text>
+<text x="618" y="556" font-size="11" font-weight="700" fill="#D93025">N</text>
+<rect x="330" y="20" width="220" height="156" rx="6" fill="#FFFFFF" stroke="#34A853" stroke-width="1.5"/>
+<path d="M330,48 V26 Q330,20 336,20 H544 Q550,20 550,26 V48 Z" fill="#34A853"/>
+<text x="340" y="39" font-size="13" font-weight="700" fill="#FFFFFF">operadores</text>
+<text x="540" y="39" font-size="10" fill="#E6F4EA" text-anchor="end">60</text>
+<text x="338" y="66" font-size="9" font-weight="700" fill="#1A73E8">PK</text>
+<text x="376" y="66" font-size="12" fill="#202124" font-weight="600">id_operador</text>
+<text x="540" y="66" font-size="10" fill="#80868B" text-anchor="end">INT64</text>
+<rect x="331" y="72" width="218" height="20" fill="#F8F9FA"/>
+<text x="376" y="86" font-size="12" fill="#202124">nome_comercial</text>
+<text x="540" y="86" font-size="10" fill="#80868B" text-anchor="end">STRING</text>
+<text x="376" y="106" font-size="12" fill="#202124">nipc</text>
+<text x="540" y="106" font-size="10" fill="#80868B" text-anchor="end">STRING</text>
+<rect x="331" y="112" width="218" height="20" fill="#F8F9FA"/>
+<text x="376" y="126" font-size="12" fill="#202124">telefone</text>
+<text x="540" y="126" font-size="10" fill="#80868B" text-anchor="end">STRING</text>
+<text x="376" y="146" font-size="12" fill="#202124">email</text>
+<text x="540" y="146" font-size="10" fill="#80868B" text-anchor="end">STRING</text>
+<rect x="331" y="152" width="218" height="20" fill="#F8F9FA"/>
+<text x="376" y="166" font-size="12" fill="#202124">localidade</text>
+<text x="540" y="166" font-size="10" fill="#80868B" text-anchor="end">STRING</text>
+<rect x="330" y="250" width="220" height="156" rx="6" fill="#FFFFFF" stroke="#34A853" stroke-width="1.5"/>
+<path d="M330,278 V256 Q330,250 336,250 H544 Q550,250 550,256 V278 Z" fill="#34A853"/>
+<text x="340" y="269" font-size="13" font-weight="700" fill="#FFFFFF">ofertas</text>
+<text x="540" y="269" font-size="10" fill="#E6F4EA" text-anchor="end">400</text>
+<text x="338" y="296" font-size="9" font-weight="700" fill="#1A73E8">PK</text>
+<text x="376" y="296" font-size="12" fill="#202124" font-weight="600">id_oferta</text>
+<text x="540" y="296" font-size="10" fill="#80868B" text-anchor="end">INT64</text>
+<rect x="331" y="302" width="218" height="20" fill="#F8F9FA"/>
+<text x="376" y="316" font-size="12" fill="#202124">tipo_oferta</text>
+<text x="540" y="316" font-size="10" fill="#80868B" text-anchor="end">STRING</text>
+<text x="376" y="336" font-size="12" fill="#202124">titulo</text>
+<text x="540" y="336" font-size="10" fill="#80868B" text-anchor="end">STRING</text>
+<rect x="331" y="342" width="218" height="20" fill="#F8F9FA"/>
+<text x="376" y="356" font-size="12" fill="#202124">descricao</text>
+<text x="540" y="356" font-size="10" fill="#80868B" text-anchor="end">STRING</text>
+<text x="376" y="376" font-size="12" fill="#202124">preco</text>
+<text x="540" y="376" font-size="10" fill="#80868B" text-anchor="end">NUMERIC</text>
+<rect x="331" y="382" width="218" height="20" fill="#F8F9FA"/>
+<text x="338" y="396" font-size="9" font-weight="700" fill="#E37400">FK</text>
+<text x="376" y="396" font-size="12" fill="#202124" font-weight="600">id_operador</text>
+<text x="540" y="396" font-size="10" fill="#80868B" text-anchor="end">INT64</text>
+<rect x="30" y="160" width="220" height="116" rx="6" fill="#FFFFFF" stroke="#34A853" stroke-width="1.5"/>
+<path d="M30,188 V166 Q30,160 36,160 H244 Q250,160 250,166 V188 Z" fill="#34A853"/>
+<text x="40" y="179" font-size="13" font-weight="700" fill="#FFFFFF">atividades</text>
+<text x="240" y="179" font-size="10" fill="#E6F4EA" text-anchor="end">240</text>
+<text x="38" y="206" font-size="9" font-weight="700" fill="#8430CE">PK FK</text>
+<text x="76" y="206" font-size="12" fill="#202124" font-weight="600">id_oferta</text>
+<text x="240" y="206" font-size="10" fill="#80868B" text-anchor="end">INT64</text>
+<rect x="31" y="212" width="218" height="20" fill="#F8F9FA"/>
+<text x="76" y="226" font-size="12" fill="#202124">nivel_dificuldade</text>
+<text x="240" y="226" font-size="10" fill="#80868B" text-anchor="end">STRING</text>
+<text x="76" y="246" font-size="12" fill="#202124">duracao_minutos</text>
+<text x="240" y="246" font-size="10" fill="#80868B" text-anchor="end">INT64</text>
+<rect x="31" y="252" width="218" height="20" fill="#F8F9FA"/>
+<text x="76" y="266" font-size="12" fill="#202124">grupo_maximo</text>
+<text x="240" y="266" font-size="10" fill="#80868B" text-anchor="end">INT64</text>
+<rect x="30" y="320" width="220" height="116" rx="6" fill="#FFFFFF" stroke="#34A853" stroke-width="1.5"/>
+<path d="M30,348 V326 Q30,320 36,320 H244 Q250,320 250,326 V348 Z" fill="#34A853"/>
+<text x="40" y="339" font-size="13" font-weight="700" fill="#FFFFFF">alojamentos</text>
+<text x="240" y="339" font-size="10" fill="#E6F4EA" text-anchor="end">160</text>
+<text x="38" y="366" font-size="9" font-weight="700" fill="#8430CE">PK FK</text>
+<text x="76" y="366" font-size="12" fill="#202124" font-weight="600">id_oferta</text>
+<text x="240" y="366" font-size="10" fill="#80868B" text-anchor="end">INT64</text>
+<rect x="31" y="372" width="218" height="20" fill="#F8F9FA"/>
+<text x="76" y="386" font-size="12" fill="#202124">tipo_acomodacao</text>
+<text x="240" y="386" font-size="10" fill="#80868B" text-anchor="end">STRING</text>
+<text x="76" y="406" font-size="12" fill="#202124">capacidade</text>
+<text x="240" y="406" font-size="10" fill="#80868B" text-anchor="end">INT64</text>
+<rect x="31" y="412" width="218" height="20" fill="#F8F9FA"/>
+<text x="76" y="426" font-size="12" fill="#202124">inclui_pequeno_almoco</text>
+<text x="240" y="426" font-size="10" fill="#80868B" text-anchor="end">BOOL</text>
+<rect x="630" y="120" width="220" height="76" rx="6" fill="#FFFFFF" stroke="#34A853" stroke-width="1.5"/>
+<path d="M630,148 V126 Q630,120 636,120 H844 Q850,120 850,126 V148 Z" fill="#34A853"/>
+<text x="640" y="139" font-size="13" font-weight="700" fill="#FFFFFF">praticas_sustentaveis</text>
+<text x="840" y="139" font-size="10" fill="#E6F4EA" text-anchor="end">25</text>
+<text x="638" y="166" font-size="9" font-weight="700" fill="#1A73E8">PK</text>
+<text x="676" y="166" font-size="12" fill="#202124" font-weight="600">id_pratica</text>
+<text x="840" y="166" font-size="10" fill="#80868B" text-anchor="end">INT64</text>
+<rect x="631" y="172" width="218" height="20" fill="#F8F9FA"/>
+<text x="676" y="186" font-size="12" fill="#202124">nome_pratica</text>
+<text x="840" y="186" font-size="10" fill="#80868B" text-anchor="end">STRING</text>
+<rect x="630" y="290" width="220" height="76" rx="6" fill="#FFFFFF" stroke="#34A853" stroke-width="1.5"/>
+<path d="M630,318 V296 Q630,290 636,290 H844 Q850,290 850,296 V318 Z" fill="#34A853"/>
+<text x="640" y="309" font-size="13" font-weight="700" fill="#FFFFFF">oferta_pratica</text>
+<text x="840" y="309" font-size="10" fill="#E6F4EA" text-anchor="end">1 000</text>
+<text x="638" y="336" font-size="9" font-weight="700" fill="#8430CE">PK FK</text>
+<text x="676" y="336" font-size="12" fill="#202124" font-weight="600">id_oferta</text>
+<text x="840" y="336" font-size="10" fill="#80868B" text-anchor="end">INT64</text>
+<rect x="631" y="342" width="218" height="20" fill="#F8F9FA"/>
+<text x="638" y="356" font-size="9" font-weight="700" fill="#8430CE">PK FK</text>
+<text x="676" y="356" font-size="12" fill="#202124" font-weight="600">id_pratica</text>
+<text x="840" y="356" font-size="10" fill="#80868B" text-anchor="end">INT64</text>
+<rect x="30" y="500" width="220" height="156" rx="6" fill="#FFFFFF" stroke="#34A853" stroke-width="1.5"/>
+<path d="M30,528 V506 Q30,500 36,500 H244 Q250,500 250,506 V528 Z" fill="#34A853"/>
+<text x="40" y="519" font-size="13" font-weight="700" fill="#FFFFFF">clientes</text>
+<text x="240" y="519" font-size="10" fill="#E6F4EA" text-anchor="end">4 500</text>
+<text x="38" y="546" font-size="9" font-weight="700" fill="#1A73E8">PK</text>
+<text x="76" y="546" font-size="12" fill="#202124" font-weight="600">id_cliente</text>
+<text x="240" y="546" font-size="10" fill="#80868B" text-anchor="end">INT64</text>
+<rect x="31" y="552" width="218" height="20" fill="#F8F9FA"/>
+<text x="76" y="566" font-size="12" fill="#202124">nome</text>
+<text x="240" y="566" font-size="10" fill="#80868B" text-anchor="end">STRING</text>
+<text x="76" y="586" font-size="12" fill="#202124">email</text>
+<text x="240" y="586" font-size="10" fill="#80868B" text-anchor="end">STRING</text>
+<rect x="31" y="592" width="218" height="20" fill="#F8F9FA"/>
+<text x="76" y="606" font-size="12" fill="#202124">data_nascimento</text>
+<text x="240" y="606" font-size="10" fill="#80868B" text-anchor="end">DATE</text>
+<text x="76" y="626" font-size="12" fill="#202124">genero</text>
+<text x="240" y="626" font-size="10" fill="#80868B" text-anchor="end">STRING</text>
+<rect x="31" y="632" width="218" height="20" fill="#F8F9FA"/>
+<text x="76" y="646" font-size="12" fill="#202124">localidade</text>
+<text x="240" y="646" font-size="10" fill="#80868B" text-anchor="end">STRING</text>
+<rect x="330" y="480" width="220" height="176" rx="6" fill="#FFFFFF" stroke="#34A853" stroke-width="1.5"/>
+<path d="M330,508 V486 Q330,480 336,480 H544 Q550,480 550,486 V508 Z" fill="#34A853"/>
+<text x="340" y="499" font-size="13" font-weight="700" fill="#FFFFFF">reservas</text>
+<text x="540" y="499" font-size="10" fill="#E6F4EA" text-anchor="end">8 000</text>
+<text x="338" y="526" font-size="9" font-weight="700" fill="#1A73E8">PK</text>
+<text x="376" y="526" font-size="12" fill="#202124" font-weight="600">id_reserva</text>
+<text x="540" y="526" font-size="10" fill="#80868B" text-anchor="end">INT64</text>
+<rect x="331" y="532" width="218" height="20" fill="#F8F9FA"/>
+<text x="338" y="546" font-size="9" font-weight="700" fill="#E37400">FK</text>
+<text x="376" y="546" font-size="12" fill="#202124" font-weight="600">id_cliente</text>
+<text x="540" y="546" font-size="10" fill="#80868B" text-anchor="end">INT64</text>
+<text x="338" y="566" font-size="9" font-weight="700" fill="#E37400">FK</text>
+<text x="376" y="566" font-size="12" fill="#202124" font-weight="600">id_oferta</text>
+<text x="540" y="566" font-size="10" fill="#80868B" text-anchor="end">INT64</text>
+<rect x="331" y="572" width="218" height="20" fill="#F8F9FA"/>
+<text x="376" y="586" font-size="12" fill="#202124">data_reserva</text>
+<text x="540" y="586" font-size="10" fill="#80868B" text-anchor="end">DATE</text>
+<text x="376" y="606" font-size="12" fill="#202124">data_experiencia</text>
+<text x="540" y="606" font-size="10" fill="#80868B" text-anchor="end">DATE</text>
+<rect x="331" y="612" width="218" height="20" fill="#F8F9FA"/>
+<text x="376" y="626" font-size="12" fill="#202124">qtd_pessoas</text>
+<text x="540" y="626" font-size="10" fill="#80868B" text-anchor="end">INT64</text>
+<text x="376" y="646" font-size="12" fill="#202124">estado</text>
+<text x="540" y="646" font-size="10" fill="#80868B" text-anchor="end">STRING</text>
+<rect x="630" y="480" width="220" height="156" rx="6" fill="#FFFFFF" stroke="#34A853" stroke-width="1.5"/>
+<path d="M630,508 V486 Q630,480 636,480 H844 Q850,480 850,486 V508 Z" fill="#34A853"/>
+<text x="640" y="499" font-size="13" font-weight="700" fill="#FFFFFF">avaliacoes</text>
+<text x="840" y="499" font-size="10" fill="#E6F4EA" text-anchor="end">2 400</text>
+<text x="638" y="526" font-size="9" font-weight="700" fill="#1A73E8">PK</text>
+<text x="676" y="526" font-size="12" fill="#202124" font-weight="600">id_avaliacao</text>
+<text x="840" y="526" font-size="10" fill="#80868B" text-anchor="end">INT64</text>
+<rect x="631" y="532" width="218" height="20" fill="#F8F9FA"/>
+<text x="638" y="546" font-size="9" font-weight="700" fill="#E37400">FK</text>
+<text x="676" y="546" font-size="12" fill="#202124" font-weight="600">id_cliente</text>
+<text x="840" y="546" font-size="10" fill="#80868B" text-anchor="end">INT64</text>
+<text x="638" y="566" font-size="9" font-weight="700" fill="#E37400">FK</text>
+<text x="676" y="566" font-size="12" fill="#202124" font-weight="600">id_oferta</text>
+<text x="840" y="566" font-size="10" fill="#80868B" text-anchor="end">INT64</text>
+<rect x="631" y="572" width="218" height="20" fill="#F8F9FA"/>
+<text x="676" y="586" font-size="12" fill="#202124">nota</text>
+<text x="840" y="586" font-size="10" fill="#80868B" text-anchor="end">INT64</text>
+<text x="676" y="606" font-size="12" fill="#202124">comentario</text>
+<text x="840" y="606" font-size="10" fill="#80868B" text-anchor="end">STRING</text>
+<rect x="631" y="612" width="218" height="20" fill="#F8F9FA"/>
+<text x="676" y="626" font-size="12" fill="#202124">data_avaliacao</text>
+<text x="840" y="626" font-size="10" fill="#80868B" text-anchor="end">DATE</text>
+</g>
+<text x="30" y="808" font-size="11" font-weight="700" fill="#1A73E8">PK</text>
+<text x="52" y="808" font-size="11" fill="#5F6368">chave primária</text>
+<text x="170" y="808" font-size="11" font-weight="700" fill="#E37400">FK</text>
+<text x="192" y="808" font-size="11" fill="#5F6368">chave estrangeira</text>
+<text x="325" y="808" font-size="11" font-weight="700" fill="#8430CE">PK FK</text>
+<text x="368" y="808" font-size="11" fill="#5F6368">primária e estrangeira</text>
+<text x="505" y="808" font-size="11" font-weight="700" fill="#D93025">1 / N / 0..1</text>
+<text x="597" y="808" font-size="11" fill="#5F6368">cardinalidade</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiNTJhOWU4YS1lMzBlLTQ4ZTgtYWJjYy1jZDBmNTRjM2FjYTcAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaNSHgBked7AC7m7QgyeQ+dgAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiMDYyZTRiOS01NDAzLTQzODUtOGMyZi00NTBmZDZiZjJjY2FscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoCREPjjplk5ZSV7UwyEYDzgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggH8J4ycQuiLPXRIvBngA9+B8RyW81RKrfNwIjKbrrghekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaGbVMS80o9cvhe/AfZNCLCQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIFGkKQWmLrE+N/fItdWd2tHBkizxT0l3QM3ZYVLy8KMvZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GT3XZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmI1MmE5ZThhLWUzMGUtNDhlOC1hYmNjLWNkMGY1NGMzYWNhNy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjI2ZDQ1NDY2LTllZjEtNDY0Zi1hYmIwLTRmMWJkNTVhMmY1ZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAfwnjJxC6Is9dEi8GeAD34HxHJbzVEqt83AiMpuuuCF6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg3YBQAAJEWptRvYFWdulauh54SffB6HHfSA7FEMeeM+eiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggeG0OxILn3P/2kVuDyUsn/Jt6Zps+gVC5WKTNPEFmfJJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDzF3xtsxTip2z/7Pw7ZdJGsTVSIer0hDAHmZW7Hj5gfPOgAApmTXmTHYL98k6WeHxlc4zrgHPck+BSvkYioTXM=</c2pa:manifest></metadata></svg>
