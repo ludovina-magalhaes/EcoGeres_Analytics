@@ -1,6 +1,6 @@
 # Decisões da camada core
 
-Desenho fechado a 2026-12-09. Fonte: modelos `stg_*` e seed `cidade_pais`.
+Desenho terminado a 2026-12-09. Fontes: modelos `stg_*` e seed `cidade_pais`.
 
 ## Tabelas e grain
 
@@ -21,26 +21,26 @@ Desenho fechado a 2026-12-09. Fonte: modelos `stg_*` e seed `cidade_pais`.
 
 - Chaves: `id_reserva` (degenerada), `id_cliente`, `id_oferta`, `id_operador`, `data_reserva`, `data_experiencia`.
 - Atributos do evento: `estado`, `is_elegivel` (estado = concluida), `idade_cliente_na_reserva`, `faixa_etaria`.
-- Medidas (todas aditivas): `qtd_pessoas`, `valor_reserva` = preco × qtd_pessoas, `receita_estimada` = valor_reserva × `var('comissao_plataforma')` se elegível, senão 0.
+- Medidas (todas aditivas): `qtd_pessoas`, `valor_reserva` = preco × qtd_pessoas e `receita_estimada` = valor_reserva × `var('comissao_plataforma')` se a reserva for elegível, ou 0 nos restantes casos.
 
 ### fct_avaliacoes
 
 - Chaves: `id_avaliacao`, `id_cliente`, `id_oferta`, `id_operador`, `data_avaliacao`.
-- Medidas: `nota` (não aditiva: a média calcula-se no Power BI), `tem_comentario`.
+- Medidas: `nota` (não aditiva, a média é calculada no Power BI) e `tem_comentario`.
 
 ## Decisões
 
-1. **Todas as reservas no facto.** As 8000 ficam, com o flag `is_elegivel`. Filtrar à entrada impediria calcular a taxa de cancelamento.
-2. **Receita 0 e não NULL nas não elegíveis.** NULL significa "valor desconhecido"; aqui o valor é conhecido e é zero. Com NULL, `AVG` dividiria só pelas concluídas sem o dizer. A imputação (mediana) não se aplica: inventaria receita.
-3. **Idade no facto.** A idade na data da reserva é uma propriedade do evento, não do cliente.
-4. **`id_operador` nos factos.** Oferta → operador é muitos-para-um, por isso não há fan-out e o Power BI fica em estrela.
-5. **Subtipos achatados em `dim_ofertas`.** A cardinalidade é 1:0..1 e há poucas colunas. Os campos do outro subtipo ficam NULL.
-6. **Avaliações sem ligação às reservas.** Não há `id_reserva`, e o par cliente-oferta é ambíguo. As duas tabelas ligam-se pelas dimensões conformadas.
-7. **SCD tipo 1 e chaves naturais INT64.** Há uma só fonte e nenhum histórico nos dados.
-8. **Minimização de dados (RGPD).** Ficam no staging, fora do core: `clientes.nome`, `clientes.email`, `operadores.nipc`, `operadores.telefone`, `operadores.email`, `ofertas.descricao`.
-9. **`dim_datas` com anos civis completos**, de `var('data_inicio')` a `var('data_fim')`. Cobre as três datas (reserva, experiência e avaliação) e vai além da data de corte por causa das experiências de dezembro de 2025. É uma role-playing dimension.
-10. **KPI 12 (práticas vs nota)** usa `n_praticas` de `dim_ofertas`, não a bridge. A bridge duplicaria as avaliações e perderia as 60 ofertas sem práticas. O **KPI 14** usa a bridge: uma avaliação conta para várias práticas, por isso os totais por prática não somam o total geral.
-11. **Seed `cidade_pais`** lido de `config/reference/`, uma só fonte de verdade partilhada com o gerador, e carregado em `raw`. Tem 1021 cidades, todas únicas após `LOWER(TRIM())`. Cobre 100% dos clientes e 0% dos operadores.
+1. **Todas as reservas no facto.** As 8000 reservas ficam no facto, com o flag `is_elegivel`. Filtrá-las à entrada impediria o cálculo da taxa de cancelamento.
+2. **Receita 0 e não NULL nas reservas não elegíveis.** NULL significa "valor desconhecido", e aqui o valor é conhecido: é zero. Com NULL, o `AVG` dividiria apenas pelas reservas concluídas, sem que isso fosse visível. A imputação (pela mediana) não se aplica, porque estaria a inventar receita.
+3. **Idade no facto.** A idade na data da reserva é uma propriedade do evento e não do cliente.
+4. **`id_operador` nos factos.** A relação oferta → operador é de muitos-para-um, por isso não há fan-out e o modelo no Power BI fica em estrela.
+5. **Subtipos achatados em `dim_ofertas`.** A cardinalidade é 1:0..1 e há poucas colunas. Os campos do outro subtipo ficam a NULL.
+6. **Avaliações sem ligação às reservas.** Não existe `id_reserva` nas avaliações, e o par cliente-oferta não identifica uma reserva de forma inequívoca. As duas tabelas ligam-se através das dimensões conformadas.
+7. **SCD tipo 1 e chaves naturais INT64**, porque há uma só fonte e os dados não têm histórico.
+8. **Minimização de dados (RGPD).** Estas colunas ficam no staging e não passam para o core: `clientes.nome`, `clientes.email`, `operadores.nipc`, `operadores.telefone`, `operadores.email` e `ofertas.descricao`.
+9. **`dim_datas` com anos civis completos**, de `var('data_inicio')` a `var('data_fim')`. Cobre as três datas (reserva, experiência e avaliação) e ultrapassa a data de corte para incluir as experiências de dezembro de 2025. Funciona como dimensão com vários papéis (role-playing dimension).
+10. **O KPI 12 (práticas vs nota)** usa o `n_praticas` da `dim_ofertas` e não a bridge, que duplicaria as avaliações e deixaria de fora as 60 ofertas sem práticas. O **KPI 14** usa a bridge: como uma avaliação conta para várias práticas, os totais por prática não somam o total geral.
+11. **Seed `cidade_pais`** lido de `config/reference/`, fonte única partilhada com o gerador, e carregado em `raw`. Tem 1021 cidades, todas únicas após `LOWER(TRIM())`, e cobre 100% dos clientes e 0% dos operadores.
 
 ## Vars (`dbt_project.yml`)
 
@@ -55,19 +55,20 @@ Desenho fechado a 2026-12-09. Fonte: modelos `stg_*` e seed `cidade_pais`.
 
 - `unique` e `not_null` na chave de cada tabela.
 - `relationships` de cada chave estrangeira dos factos para a respetiva dimensão.
-- Reconciliação de linhas com o staging, e da receita: soma de `receita_estimada` = soma de `valor_reserva` das concluídas × 0,15.
+- Reconciliação do número de linhas com o staging.
+- Reconciliação da receita: soma de `receita_estimada` = soma de `valor_reserva` das reservas concluídas × 0,15.
 - Nenhuma avaliação depois de `var('data_corte')`.
 - Cidades do seed únicas após normalização.
 
 ## Limitações conhecidas
 
-- O preço vem da oferta atual. Não há histórico de preços, e um caso real exigiria guardar o preço na reserva.
-- Os operadores não têm país: o seed só cobre as localidades dos clientes.
-- As avaliações ligam-se às ofertas e aos clientes, não a uma reserva específica.
+- O preço vem da oferta atual. Não há histórico de preços, e num caso real seria preciso guardar o preço na própria reserva.
+- Os operadores não têm país, porque o seed só cobre as localidades dos clientes.
+- As avaliações ligam-se às ofertas e aos clientes, mas não a uma reserva específica.
 
 ## Descobertas na construção
 
-- **Práticas e tipo de oferta estão confundidos.** Alojamentos têm 3 a 5 práticas (40/80/40 ofertas); atividades têm 0 a 3 (60/50/80/50). Só o valor 3 existe nos dois tipos. No KPI 12, a correlação práticas-nota deve ser calculada dentro de cada tipo de oferta.
+- **O número de práticas depende do tipo de oferta.** Os alojamentos têm 3 a 5 práticas (40, 80 e 40 ofertas, respetivamente) e as atividades 0 a 3 (60, 50, 80 e 50). Só o valor 3 existe nos dois tipos, o que torna o tipo de oferta uma variável de confusão. No KPI 12, a correlação entre práticas e nota deve ser calculada dentro de cada tipo de oferta.
 - **As 60 ofertas sem práticas são todas atividades.**
 - **Localidades corrigidas pelo seed:** 90 clientes, o que confirma a opção B do staging.
-- **43 das 400 ofertas não têm avaliações.** Os rankings dos marts vão precisar de um número mínimo de avaliações.
+- **43 das 400 ofertas não têm avaliações.** Os rankings dos marts vão exigir um número mínimo de avaliações.
