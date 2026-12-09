@@ -96,3 +96,21 @@ models:
         description: Número de práticas sustentáveis da oferta, 0 se não tiver nenhuma.
         data_tests:
           - not_null
+
+  - name: bridge_oferta_pratica
+    description: Ponte N:N entre ofertas e práticas, um registo por par. Chave composta testada em tests/assert_bridge_oferta_pratica_chave_unica.sql.
+    columns:
+      - name: id_oferta
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_ofertas')
+                field: id_oferta
+      - name: id_pratica
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_praticas')
+                field: id_pratica
