@@ -167,3 +167,46 @@ models:
       - name: receita_estimada
         data_tests:
           - not_null
+
+  - name: fct_avaliacoes
+    description: Facto de avaliações, um registo por avaliação. Liga-se às reservas só através das dimensões conformadas (cliente e oferta).
+    columns:
+      - name: id_avaliacao
+        data_tests:
+          - unique
+          - not_null
+      - name: id_cliente
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_clientes')
+                field: id_cliente
+      - name: id_oferta
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_ofertas')
+                field: id_oferta
+      - name: id_operador
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_operadores')
+                field: id_operador
+      - name: data_avaliacao
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_datas')
+                field: data
+      - name: nota
+        description: Nota de 1 a 5. Não aditiva, a média calcula-se no Power BI.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+      - name: tem_comentario
+        data_tests:
+          - not_null
