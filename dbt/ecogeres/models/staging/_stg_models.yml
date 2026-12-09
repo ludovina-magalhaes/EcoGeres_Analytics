@@ -142,3 +142,37 @@ models:
         description: 'BOOL convertido do texto True/False.'
         data_tests:
           - not_null
+
+  - name: stg_praticas_sustentaveis
+    description: 'Catálogo das 25 práticas sustentáveis. Uma linha por prática.'
+    columns:
+      - name: id_pratica
+        description: 'Chave primária da prática.'
+        data_tests:
+          - not_null
+          - unique
+      - name: nome_pratica
+        description: 'Nome da prática (renomeado de nome para evitar colisões no modelo em estrela).'
+        data_tests:
+          - not_null
+          - unique
+
+  - name: stg_oferta_pratica
+    description: 'Tabela de ligação N:N entre ofertas e práticas. Chave composta (id_oferta, id_pratica), verificada pelo teste singular assert_stg_oferta_pratica_par_unico. 340 das 400 ofertas têm pelo menos uma prática.'
+    columns:
+      - name: id_oferta
+        description: 'FK para stg_ofertas.'
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_ofertas')
+                field: id_oferta
+      - name: id_pratica
+        description: 'FK para stg_praticas_sustentaveis.'
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_praticas_sustentaveis')
+                field: id_pratica
