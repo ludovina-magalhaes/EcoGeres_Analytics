@@ -114,3 +114,56 @@ models:
               arguments:
                 to: ref('dim_praticas')
                 field: id_pratica
+
+  - name: fct_reservas
+    description: Facto de reservas, um registo por reserva em todos os estados. Receita estimada só nas concluídas, 0 nas restantes.
+    columns:
+      - name: id_reserva
+        data_tests:
+          - unique
+          - not_null
+      - name: id_cliente
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_clientes')
+                field: id_cliente
+      - name: id_oferta
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_ofertas')
+                field: id_oferta
+      - name: id_operador
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_operadores')
+                field: id_operador
+      - name: data_reserva
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_datas')
+                field: data
+      - name: data_experiencia
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_datas')
+                field: data
+      - name: estado
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['concluida', 'cancelada', 'confirmada']
+      - name: idade_cliente_na_reserva
+        data_tests:
+          - not_null
+      - name: valor_reserva
+        data_tests:
+          - not_null
+      - name: receita_estimada
+        data_tests:
+          - not_null
