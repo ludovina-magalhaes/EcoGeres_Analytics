@@ -60,3 +60,37 @@ models:
         description: "Concelho do operador, sem espaços nas pontas."
         data_tests:
           - not_null
+
+  - name: stg_ofertas
+    description: 'Ofertas do marketplace (supertipo de atividades e alojamentos), limpas e tipadas. Uma linha por oferta (1:1 com raw.ofertas).'
+    columns:
+      - name: id_oferta
+        description: 'Chave primária da oferta.'
+        data_tests:
+          - not_null
+          - unique
+      - name: tipo_oferta
+        description: 'alojamento ou atividade. Indica a subtabela com os detalhes da oferta.'
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['alojamento', 'atividade']
+      - name: titulo
+        description: 'Título comercial da oferta.'
+        data_tests:
+          - not_null
+      - name: descricao
+        description: 'Descrição da oferta.'
+      - name: preco
+        description: 'Preço por pessoa em euros (NUMERIC, decimal exato). No core: valor_reserva = preco x qtd_pessoas.'
+        data_tests:
+          - not_null
+      - name: id_operador
+        description: 'Operador que disponibiliza a oferta (FK para stg_operadores).'
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_operadores')
+                field: id_operador
