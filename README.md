@@ -60,6 +60,8 @@ O dicionário de dados está em `docs/dicionario_dados.md`.
 
 ![Modelo relacional](docs/img/modelo_relacional.svg)
 
+**Sobre a cardinalidade 0..1:** as atividades e os alojamentos são subtipos das ofertas. Cada oferta tem no máximo uma linha num dos subtipos, conforme o `tipo_oferta`: uma oferta do tipo atividade tem uma linha em `atividades` e nenhuma em `alojamentos`, e o contrário para um alojamento. O "0" indica que a ligação é opcional do lado de cada subtipo, e o "1" que nunca há mais do que uma linha por oferta. Esta regra é verificada pelo teste `unique` no `id_oferta` de cada subtipo e pelo teste singular `assert_subtipos_coerentes_com_tipo_oferta`.
+
 ## Camada staging
 
 Cada modelo segue o mesmo padrão: uma CTE lê a fonte com `source()` e outra limpa e tipa com `SAFE_CAST`. Uma conversão que falhe dá NULL, e os testes `not_null` impedem que isso passe despercebido.
