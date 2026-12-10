@@ -34,6 +34,12 @@ O projeto dbt tem **21 modelos e 158 testes**. Um `dbt build` completo termina c
 
 Todos os datasets ficam na localização EU do BigQuery, num projeto Google Cloud em modo sandbox (sem faturação).
 
+### Lineage dbt
+
+![Lineage do projeto dbt](docs/img/lineage.svg)
+
+Gerado a partir do `manifest.json` do dbt (`dbt docs generate`). Cada seta corresponde a um `source()`, a um `ref()` ou ao seed. A `dim_datas` não tem entradas porque é gerada com `GENERATE_DATE_ARRAY`. Para explorar o projeto de forma interativa, com colunas, testes e SQL compilado, corre `uv run dbt docs serve --port 8081` dentro de `dbt/ecogeres`.
+
 ## Dados
 
 | Tabela | Registos | Descrição |
@@ -293,6 +299,6 @@ Python · Faker · NumPy · Pandas · uv · Google BigQuery · dbt Core · SQL �
 
 - [x] Marts: agregações por oferta, prática × tipo e cliente, com reconciliação ao core
 - [ ] Modelo semântico em Power BI: relações da estrela, medidas DAX para os 14 KPIs calculados sobre o core e dashboards
-- [ ] Documentação dbt (`dbt docs`) e lineage
+- [x] Documentação dbt (`dbt docs`) e lineage
 - [ ] Atualizar o diagrama de arquitetura com a camada intermediate
 - [ ] Atualizar o dicionário de dados com as camadas staging, core e marts
