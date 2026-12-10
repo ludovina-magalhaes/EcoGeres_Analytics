@@ -43,3 +43,4 @@ vars:
   data_corte: '2025-11-30'
   data_inicio: '2023-01-01'
   data_fim: '2025-12-31'
+  min_avaliacoes_ranking: 5

@@ -69,4 +69,4 @@ Consequência no core: novas colunas fct_avaliacoes.id_reserva e fct_reservas.te
 
 As notas são atribuídas a partir de uma distribuição fixa baralhada, independente da oferta, do operador e das práticas. Por isso, K07, K09 e K12 não podem mostrar relações reais: qualquer diferença é ruído de amostragem. Decisão: aceitar e documentar. Os rankings mostram sempre o número de avaliações e os resultados são apresentados como uma simulação.
 
-Pendente: número mínimo de avaliações para os rankings de ofertas, a decidir com a distribuição no mart_ofertas.
+Mínimo de avaliações para os rankings de ofertas: 5 (var min_avaliacoes_ranking). Com este valor entram 172 das 400 ofertas (43%), em proporções semelhantes nos dois tipos (47% dos alojamentos e 40% das atividades).

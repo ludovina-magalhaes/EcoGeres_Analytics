@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: mart_ofertas
+    description: Uma linha por oferta, com reservas, receita e avaliacoes agregadas. Serve o K09 e os rankings de ofertas.
+    columns:
+      - name: id_oferta
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_ofertas')
+                field: id_oferta
+      - name: tipo_oferta
+        data_tests:
+          - not_null
+      - name: n_reservas
+        data_tests:
+          - not_null
+      - name: receita
+        data_tests:
+          - not_null
+      - name: n_avaliacoes
+        data_tests:
+          - not_null
+      - name: nota_media
+        description: Media das notas; NULL quando a oferta nao tem avaliacoes (nao e zero).
+      - name: cumpre_minimo_avaliacoes
+        description: Verdadeiro quando n_avaliacoes atinge a var min_avaliacoes_ranking.
+        data_tests:
+          - not_null
