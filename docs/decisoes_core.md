@@ -72,3 +72,19 @@ Desenho terminado a 2026-12-09. Fontes: modelos `stg_*` e seed `cidade_pais`.
 - **As 60 ofertas sem práticas são todas atividades.**
 - **Localidades corrigidas pelo seed:** 90 clientes, o que confirma a opção B do staging.
 - **43 das 400 ofertas não têm avaliações.** Os rankings dos marts vão exigir um número mínimo de avaliações.
+
+## Descoberta posterior: ligação entre avaliações e reservas
+
+Na fase marts, o KPI K10 (taxa de avaliação pós-experiência) exigiu saber que reservas foram avaliadas. O esquema de origem não tem essa ligação, mas o gerador cria cada avaliação a partir de uma reserva concluída distinta.
+
+Alterações ao core:
+
+- novo modelo int_avaliacoes_reservas (camada intermediate, view), construído a partir do staging para evitar dependências circulares;
+- fct_avaliacoes.id_reserva: reserva que originou a avaliação;
+- fct_reservas.tem_avaliacao: indica se a reserva foi avaliada.
+
+Regra de correspondência: mesmo cliente, mesma oferta, reserva concluída e experiência anterior à avaliação. Quando há várias candidatas, escolhe-se a experiência mais recente. 2390 avaliações têm uma só candidata e 10 (0,4%) foram resolvidas por desempate, sem colisões.
+
+Testes: 8 na camada intermediate e 5 novos no core (not_null, unique e relationships em id_reserva; not_null em tem_avaliacao; um teste singular de coerência entre os dois factos). O core passa de 60 para 65 nós (8 modelos e 57 testes) e o projeto de 121 para 134 testes.
+
+As decisões sobre os KPIs estão em docs/decisoes_marts.md.

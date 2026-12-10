@@ -158,6 +158,10 @@ models:
           - accepted_values:
               arguments:
                 values: ['concluida', 'cancelada', 'confirmada']
+      - name: tem_avaliacao
+        description: Indica se a reserva tem avaliacao associada; base do K10.
+        data_tests:
+          - not_null
       - name: idade_cliente_na_reserva
         data_tests:
           - not_null
@@ -175,6 +179,15 @@ models:
         data_tests:
           - unique
           - not_null
+      - name: id_reserva
+        description: Reserva concluida que originou a avaliacao, via int_avaliacoes_reservas.
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('fct_reservas')
+                field: id_reserva
       - name: id_cliente
         data_tests:
           - relationships:

@@ -10,6 +10,10 @@ clientes as (
     select id_cliente, data_nascimento from {{ ref('dim_clientes') }}
 ),
 
+avaliadas as (
+    select id_reserva from {{ ref('int_avaliacoes_reservas') }}
+),
+
 base as (
     select
         r.id_reserva,
@@ -20,6 +24,7 @@ base as (
         r.data_experiencia,
         r.estado,
         r.estado = 'concluida' as is_elegivel,
+        av.id_reserva is not null as tem_avaliacao,
         date_diff(r.data_reserva, c.data_nascimento, year)
             - if(format_date('%m%d', r.data_reserva) < format_date('%m%d', c.data_nascimento), 1, 0) as idade_cliente_na_reserva,
         r.qtd_pessoas,
@@ -27,6 +32,7 @@ base as (
     from reservas as r
     left join ofertas as o on r.id_oferta = o.id_oferta
     left join clientes as c on r.id_cliente = c.id_cliente
+    left join avaliadas as av on r.id_reserva = av.id_reserva
 )
 
 select
@@ -38,6 +44,7 @@ select
     data_experiencia,
     estado,
     is_elegivel,
+    tem_avaliacao,
     idade_cliente_na_reserva,
     case
         when idade_cliente_na_reserva < 18 then 'menos de 18'
