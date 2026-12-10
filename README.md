@@ -33,12 +33,6 @@ O projeto dbt tem **21 modelos e 158 testes**. Um `dbt build` completo termina c
 | marts | tabelas | Agregações ao grain de uma entidade, para os KPIs que não se calculam diretamente em DAX sobre o core |
 
 
-### Google Cloud
-<img width="137" height="315" alt="image" src="https://github.com/user-attachments/assets/51a8cea4-339e-4c42-8ed6-7af994845d57" />
-
-
-Todos os datasets ficam na localização EU do BigQuery, num projeto Google Cloud em modo sandbox (sem faturação).
-
 ### Lineage dbt
 
 ![Lineage do projeto dbt](docs/img/lineage.svg)
@@ -263,6 +257,12 @@ uv run dbt build
 ```
 
 O `dbt build` carrega o seed, constrói os 21 modelos pela ordem das dependências e corre os 158 testes: 180 nós no total. Se um teste falhar, os modelos que dependem dele não são construídos. O seed vem de `config/reference/cidade_pais.csv`, o mesmo ficheiro que o gerador Python usa, e é carregado no dataset `raw`. A macro `generate_schema_name` garante que os modelos são criados nos datasets `staging`, `intermediate`, `core` e `marts`, e não em `staging_staging`.
+
+### Google Cloud
+<img width="137" height="315" alt="image" src="https://github.com/user-attachments/assets/51a8cea4-339e-4c42-8ed6-7af994845d57" />
+
+
+Todos os datasets ficam na localização EU do BigQuery, num projeto Google Cloud em modo sandbox (sem faturação).
 
 ## Estrutura do repositório
 
