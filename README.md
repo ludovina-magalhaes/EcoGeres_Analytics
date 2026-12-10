@@ -34,12 +34,6 @@ O projeto dbt tem **21 modelos e 158 testes**. Um `dbt build` completo termina c
 
 Todos os datasets ficam na localização EU do BigQuery, num projeto Google Cloud em modo sandbox (sem faturação).
 
-### Lineage dbt
-
-![Lineage do projeto dbt](docs/img/lineage.svg)
-
-Gerado a partir do `manifest.json` do dbt (`dbt docs generate`). Cada seta corresponde a um `source()`, a um `ref()` ou ao seed. A `dim_datas` não tem entradas porque é gerada com `GENERATE_DATE_ARRAY`. Para explorar o projeto de forma interativa, com colunas, testes e SQL compilado, corre `uv run dbt docs serve --port 8081` dentro de `dbt/ecogeres`.
-
 ## Dados
 
 | Tabela | Registos | Descrição |
@@ -64,7 +58,7 @@ Os dados incluem imperfeições controladas, documentadas em `docs/controlo_impe
 | Telefone fora do padrão | 3 |
 | Comentário de avaliação nulo | 840 |
 
-O dicionário de dados das tabelas de origem (camada raw) está em `docs/dicionario_dados.md`. As colunas dos modelos dbt estão descritas nos ficheiros YAML de cada camada e na documentação gerada pelo `dbt docs`.
+O dicionário de dados está em `docs/dicionario_dados.md`.
 
 ## Modelo relacional
 
@@ -268,7 +262,6 @@ EcoGeres_Analytics/
 │   └── reference/cidade_pais.csv    # referência cidade-país (seed para o core)
 ├── data/raw/                        # CSV gerados (ignorados pelo Git)
 ├── dbt/ecogeres/
-│   ├── README.md                    # como usar o projeto dbt
 │   ├── dbt_project.yml              # camadas, datasets e vars de negócio
 │   ├── macros/generate_schema_name.sql
 │   ├── models/staging/              # 9 modelos, _sources.yml e _stg_models.yml
@@ -280,8 +273,8 @@ EcoGeres_Analytics/
 │   ├── controlo_imperfeicoes.csv
 │   ├── decisoes_core.md             # desenho e decisões da camada core
 │   ├── decisoes_marts.md            # destino de cada KPI, marts e limitações
-│   ├── dicionario_dados.md          # tabelas de origem (camada raw)
-│   └── img/                         # diagramas de arquitetura, modelo relacional e lineage
+│   ├── dicionario_dados.md
+│   └── img/                         # diagramas de arquitetura e modelo relacional
 ├── src/ecogeres_analytics/
 │   ├── generators/                  # um gerador por tabela e run_all.py
 │   ├── ingestion/load_raw.py        # carga para o BigQuery
@@ -300,6 +293,6 @@ Python · Faker · NumPy · Pandas · uv · Google BigQuery · dbt Core · SQL �
 
 - [x] Marts: agregações por oferta, prática × tipo e cliente, com reconciliação ao core
 - [ ] Modelo semântico em Power BI: relações da estrela, medidas DAX para os 14 KPIs calculados sobre o core e dashboards
-- [x] Documentação dbt (`dbt docs`) e lineage
+- [ ] Documentação dbt (`dbt docs`) e lineage
 - [ ] Atualizar o diagrama de arquitetura com a camada intermediate
 - [ ] Atualizar o dicionário de dados com as camadas staging, core e marts
