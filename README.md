@@ -4,7 +4,7 @@ Projeto de portefólio de Analytics Engineering: uma plataforma fictícia de tur
 
 O objetivo é construir um pipeline ELT completo e testado, da geração dos dados aos dashboards, com Python, BigQuery, dbt Core e Power BI.
 
-**Dados:** 100% sintéticos, gerados por código (Python, Faker, numpy, seed 42). O modelo conceptual (9 tabelas, 43 colunas) inspira-se num caso de estudo de uma formação, mas os dados não derivam dele.
+**Dados:** 100% sintéticos, gerados por código (Python, Faker, numpy, seed 42). O modelo conceptual (9 tabelas, 43 colunas) inspira-se num caso de estudo de uma formação, mas os dados não derivam dele. Todas as conclusões analíticas são resultados de uma simulação, e não evidência sobre o turismo real no Gerês.
 
 ## Estado do projeto
 
@@ -13,9 +13,12 @@ O objetivo é construir um pipeline ELT completo e testado, da geração dos dad
 | Geração de dados sintéticos | ✅ Concluída |
 | Ingestão para BigQuery (raw) | ✅ Concluída |
 | dbt: camada staging | ✅ Concluída (9 modelos, 69 testes) |
-| dbt: camada core | ✅ Concluída (8 modelos, 52 testes, 1 seed) |
-| dbt: camada marts | ⏳ Por fazer |
+| dbt: camada intermediate | ✅ Concluída (1 modelo, 8 testes) |
+| dbt: camada core | ✅ Concluída (8 modelos, 57 testes, 1 seed) |
+| dbt: camada marts | ✅ Concluída (3 modelos, 24 testes) |
 | Power BI | ⏳ Por fazer |
+
+O projeto dbt tem **21 modelos e 158 testes**. Um `dbt build` completo termina com **180 de 180 nós com sucesso** (1 seed, 21 modelos e 158 testes).
 
 ## Arquitetura
 
@@ -25,8 +28,9 @@ O objetivo é construir um pipeline ELT completo e testado, da geração dos dad
 | --- | --- | --- |
 | raw | tabelas (carga Python) | Dados tal como foram gerados, tudo em STRING, sem transformações |
 | staging | views | Limpeza e tipagem, 1:1 com a fonte. Sem joins nem regras de negócio |
+| intermediate | views | Lógica reutilizável que prepara o core sem ser uma entidade de negócio (reconstrução da ligação avaliação-reserva) |
 | core | tabelas | Modelo em estrela (factos e dimensões) com as regras de negócio, joins e cálculos (valor da reserva, receita, idade) |
-| marts | tabelas | Tabelas agregadas por KPI, prontas para o Power BI |
+| marts | tabelas | Agregações ao grain de uma entidade, para os KPIs que não se calculam diretamente em DAX sobre o core |
 
 Todos os datasets ficam na localização EU do BigQuery, num projeto Google Cloud em modo sandbox (sem faturação).
 
@@ -96,6 +100,20 @@ Todos os modelos seguem o mesmo padrão: uma CTE lê a fonte com `source()` e ou
 
 Resultado de `dbt build --select path:models/staging`: **78 de 78 com sucesso** (9 modelos e 69 testes).
 
+## Camada intermediate
+
+O esquema de origem não liga as avaliações às reservas, mas o KPI de taxa de avaliação pós-experiência precisa dessa ligação. A análise do gerador mostrou que cada avaliação nasce de uma reserva concluída distinta, e por isso a ligação pode ser reconstruída.
+
+O modelo `int_avaliacoes_reservas` (view, uma linha por avaliação) associa cada avaliação a uma reserva do mesmo cliente e da mesma oferta, concluída e com a experiência anterior à data da avaliação. Quando há várias candidatas, escolhe a experiência mais recente.
+
+- É construído a partir do **staging**, e não dos factos, porque os dois factos passam a depender dele. Ler os factos criaria uma dependência circular.
+- Usa `LEFT JOIN`, para que uma avaliação sem correspondência fique com `id_reserva` a NULL e seja apanhada por um teste, em vez de desaparecer.
+- Guarda `n_candidatas` como coluna de auditoria.
+
+**Validação:** 2 390 avaliações têm uma só candidata e 10 (0,4%) foram resolvidas por desempate. A regra produz 2 400 reservas distintas para 2 400 avaliações, sem colisões.
+
+**8 testes**, todos a passar: 7 genéricos (incluindo `unique` em `id_reserva`, que é o teste de colisões) e o singular `assert_int_avaliacoes_completo`, que garante que nenhuma avaliação do staging fica de fora.
+
 ## Camada core
 
 Modelo dimensional em estrela, materializado em tabelas no dataset `core`. O desenho completo e a justificação de cada decisão estão em [`docs/decisoes_core.md`](docs/decisoes_core.md).
@@ -120,33 +138,80 @@ Principais decisões:
 - **`id_operador` também nos factos**, para que o modelo no Power BI fique em estrela e não em floco de neve.
 - **`dim_datas` gerada** com `GENERATE_DATE_ARRAY`, de `var('data_inicio')` a `var('data_fim')`. Cobre anos civis completos e serve as três datas dos factos (reserva, experiência e avaliação).
 - **Minimização de dados.** O nome e o email dos clientes, o NIPC, o telefone e o email dos operadores e a descrição das ofertas ficam no staging e não passam para o core.
+- **Ligação entre avaliações e reservas** (acrescentada na fase marts). A `fct_avaliacoes` ganhou o `id_reserva` e a `fct_reservas` o flag `tem_avaliacao`, ambos a partir do `int_avaliacoes_reservas`. No Power BI não se cria relação entre os dois factos: o `tem_avaliacao` permite calcular a taxa de avaliação a partir de um só facto, com qualquer filtro.
 
 ### Testes de qualidade do core
 
-**52 testes**, todos a passar: 49 genéricos (incluindo `relationships` de cada facto para cada dimensão, `dim_datas` incluída) e 3 singulares:
+**57 testes**, todos a passar: 53 genéricos (incluindo `relationships` de cada facto para cada dimensão, `dim_datas` incluída) e 4 singulares:
 
 | Teste | Regra |
 | --- | --- |
 | `assert_bridge_oferta_pratica_chave_unica` | Cada par oferta-prática aparece uma só vez |
 | `assert_fct_reservas_receita_reconcilia` | Receita estimada total = valor das reservas concluídas × comissão |
 | `assert_fct_avaliacoes_ate_data_corte` | Nenhuma avaliação depois da data de corte |
+| `assert_fct_reservas_tem_avaliacao` | O `tem_avaliacao` só é verdadeiro em reservas concluídas, e o total é igual ao número de avaliações |
 
-Resultado de `dbt build --select path:models/core`: **60 de 60 com sucesso** (8 modelos e 52 testes).
+Resultado de `dbt build --select path:models/core`: **65 de 65 com sucesso** (8 modelos e 57 testes).
 
 ### Descobertas
 
 - O número de práticas sustentáveis depende do tipo de oferta: os alojamentos têm 3 a 5 práticas e as atividades 0 a 3. O tipo de oferta é, por isso, uma variável de confusão, e a relação entre práticas e nota tem de ser analisada dentro de cada tipo.
-- 43 das 400 ofertas não têm avaliações. Os rankings dos marts vão exigir um número mínimo de avaliações.
+- 43 das 400 ofertas não têm avaliações. Os rankings de ofertas exigem um mínimo de 5 avaliações (ver camada marts).
+- O esquema de origem não liga avaliações a reservas, mas a ligação existia na geração e foi reconstruída na camada intermediate. A taxa de avaliação pós-experiência é de 35,29% (2 400 de 6 800 reservas concluídas).
+
+## Camada marts
+
+O desenho completo, KPI a KPI, está em [`docs/decisoes_marts.md`](docs/decisoes_marts.md).
+
+**Critério:** por omissão, um KPI é uma medida DAX sobre a estrela do core. Só passa para um mart quando junta factos com grains diferentes, exige agregação em dois níveis, aplica uma regra de negócio que tem de ser única e testada, ou atravessa a relação N:N entre ofertas e práticas. Regra complementar: **se a resposta depende do filtro do utilizador, não se pré-agrega.**
+
+Dos 18 KPIs definidos, 14 são medidas DAX sobre o core (incluindo a taxa de avaliação, que se tornou calculável com o `tem_avaliacao`) e 4 são servidos por marts. Num destes, novos clientes, o mart fornece a data da primeira reserva concluída e a contagem por período é feita em DAX:
+
+| Mart | Grain (uma linha por...) | Linhas | KPIs |
+| --- | --- | ---: | --- |
+| mart_ofertas | oferta | 400 | Correlação práticas-satisfação, rankings de ofertas |
+| mart_praticas | prática × tipo de oferta | 50 | Top 5 práticas mais aplicadas e mais bem avaliadas |
+| mart_clientes | cliente | 4 500 | Novos clientes (data da primeira reserva concluída) |
+
+Principais decisões:
+
+- **Agregar cada facto no seu CTE antes de juntar.** Juntar reservas e avaliações ao nível da oferta antes de agregar multiplicaria as linhas (fan-out). Cada CTE fica com uma linha por entidade e os joins são 1:1.
+- **A dimensão define o grain.** Os marts partem da dimensão com `LEFT JOIN` para os factos: entram as 43 ofertas sem avaliações e os 399 clientes que nunca reservaram.
+- **Grain denso no `mart_praticas`.** O `CROSS JOIN` entre práticas e tipos cria as 50 combinações, incluindo as 11 em que a prática não existe no tipo (taxa de adoção 0).
+- **Partes aditivas ao lado dos rácios.** O `mart_praticas` guarda `n_ofertas`, `total_ofertas_tipo`, `soma_notas` e `n_avaliacoes`, para que o DAX recalcule corretamente as taxas e a média ponderada com qualquer filtro. O `n_avaliacoes` não é aditivo entre práticas: uma avaliação conta para todas as práticas da oferta.
+- **Zero nas contagens, NULL nas médias e datas.** Uma oferta sem avaliações tem `n_avaliacoes = 0`, mas a nota fica NULL: zero puxaria as médias para baixo.
+- **Mínimo de avaliações como `var`** (`min_avaliacoes_ranking: 5`). Entram 172 das 400 ofertas, em proporções semelhantes nos dois tipos.
+- **Sem arredondamentos no SQL.** As médias ficam com precisão total e o arredondamento faz-se só na apresentação.
+
+### Testes de qualidade dos marts
+
+**24 testes**, todos a passar: 21 genéricos e 3 singulares de reconciliação com o core.
+
+| Teste | Regra |
+| --- | --- |
+| `assert_mart_ofertas_reconcilia` | 400 ofertas, 8 000 reservas, receita e 2 400 avaliações iguais às do core, e nota NULL só nas ofertas sem avaliações |
+| `assert_mart_praticas_reconcilia` | Grain denso e único, associações iguais às da bridge e avaliações iguais às de um cálculo independente linha a linha |
+| `assert_mart_clientes_reconcilia` | 4 500 clientes, reservas e GMV iguais aos do core, e datas coerentes com as contagens |
+
+### Limitações conhecidas
+
+- **As notas não têm sinal.** O gerador atribui as notas a partir de uma distribuição fixa baralhada, independente da oferta, do operador e das práticas. Nos dados, a nota média por prática e tipo varia só entre 4,07 e 4,30, uma amplitude compatível com ruído. Os rankings mostram sempre o número de avaliações e não se tiram conclusões causais.
+- **A recorrência é um parâmetro da simulação.** Dos 4 000 clientes com reservas concluídas, 1 200 (30%) concluíram duas ou mais. Os valores redondos indicam parâmetros do gerador, e não um comportamento emergente.
+- **A localização é a do operador.** As ofertas não têm localização própria, por isso a análise geográfica usa o concelho do operador.
 
 ## Regras de negócio
 
-Implementadas no core, com as constantes definidas como `vars` no `dbt_project.yml`:
+Implementadas no core e nos marts, com as constantes definidas como `vars` no `dbt_project.yml`:
 
 - Uma reserva é elegível para receita quando o estado é `concluida`.
 - O preço é por pessoa: `valor_reserva = preco × qtd_pessoas`.
 - Receita estimada = `valor_reserva × 15%` (var `comissao_plataforma`).
 - Data de corte: 30/11/2025 (var `data_corte`), aplicada à `data_experiencia`. As reservas `confirmada` correspondem a experiências de dezembro de 2025.
 - A idade do cliente é calculada na data da reserva, com correção do aniversário, porque o `DATE_DIFF` em anos conta mudanças de ano e não anos completos.
+- Uma avaliação pertence à reserva concluída mais recente do mesmo cliente e da mesma oferta com experiência anterior à avaliação.
+- Os rankings de ofertas exigem pelo menos 5 avaliações (var `min_avaliacoes_ranking`).
+- A taxa de cancelamento exclui as reservas confirmadas do denominador, porque ainda não têm desfecho.
+- Um novo cliente é contado no mês da reserva da sua primeira reserva concluída.
 
 ## Como reproduzir
 
@@ -183,11 +248,10 @@ O dbt usa um `profiles.yml` próprio, fora do repositório, com autenticação `
 export DBT_PROFILES_DIR=~/.dbt-ecogeres
 cd dbt/ecogeres
 uv run dbt debug
-uv run dbt seed
-uv run dbt build --select path:models/staging path:models/core
+uv run dbt build
 ```
 
-O `dbt seed` carrega `config/reference/cidade_pais.csv` para o dataset `raw`, o mesmo ficheiro que o gerador Python usa. A macro `generate_schema_name` garante que os modelos são criados nos datasets `staging`, `core` e `marts`, e não em `staging_staging`.
+O `dbt build` carrega o seed, constrói os 21 modelos pela ordem das dependências e corre os 158 testes: 180 nós no total. Se um teste falhar, os modelos que dependem dele não são construídos. O seed vem de `config/reference/cidade_pais.csv`, o mesmo ficheiro que o gerador Python usa, e é carregado no dataset `raw`. A macro `generate_schema_name` garante que os modelos são criados nos datasets `staging`, `intermediate`, `core` e `marts`, e não em `staging_staging`.
 
 ## Estrutura do repositório
 
@@ -198,14 +262,17 @@ EcoGeres_Analytics/
 │   └── reference/cidade_pais.csv    # referência cidade-país (seed para o core)
 ├── data/raw/                        # CSV gerados (ignorados pelo Git)
 ├── dbt/ecogeres/
-│   ├── dbt_project.yml
+│   ├── dbt_project.yml              # camadas, datasets e vars de negócio
 │   ├── macros/generate_schema_name.sql
 │   ├── models/staging/              # 9 modelos, _sources.yml e _stg_models.yml
+│   ├── models/intermediate/         # int_avaliacoes_reservas e _int_models.yml
 │   ├── models/core/                 # 5 dimensões, 1 bridge, 2 factos e _core_models.yml
-│   └── tests/                       # 9 testes singulares (6 staging, 3 core)
+│   ├── models/marts/                # 3 marts e _marts_models.yml
+│   └── tests/                       # 14 testes singulares (6 staging, 1 intermediate, 4 core, 3 marts)
 ├── docs/
 │   ├── controlo_imperfeicoes.csv
 │   ├── decisoes_core.md             # desenho e decisões da camada core
+│   ├── decisoes_marts.md            # destino de cada KPI, marts e limitações
 │   ├── dicionario_dados.md
 │   └── img/                         # diagramas de arquitetura e modelo relacional
 ├── src/ecogeres_analytics/
@@ -224,6 +291,8 @@ Python · Faker · NumPy · Pandas · uv · Google BigQuery · dbt Core · SQL �
 
 ## Próximos passos
 
-- [ ] Marts: tabelas agregadas por KPI, prontas para o Power BI (receita mensal, desempenho por operador, avaliações por prática)
+- [x] Marts: agregações por oferta, prática × tipo e cliente, com reconciliação ao core
+- [ ] Modelo semântico em Power BI: relações da estrela, medidas DAX para os 14 KPIs calculados sobre o core e dashboards
 - [ ] Documentação dbt (`dbt docs`) e lineage
-- [ ] Modelo semântico e dashboards em Power BI
+- [ ] Atualizar o diagrama de arquitetura com a camada intermediate
+- [ ] Atualizar o dicionário de dados com as camadas staging, core e marts
