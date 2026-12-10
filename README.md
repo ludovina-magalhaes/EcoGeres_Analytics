@@ -34,7 +34,7 @@ O projeto dbt tem **21 modelos e 158 testes**. Um `dbt build` completo termina c
 
 
 ### Google Cloud
-<img width="194" height="358" alt="image" src="https://github.com/user-attachments/assets/a5da34a7-b2f1-42a1-9cf3-b90f893c588d" />
+<img width="169" height="387" alt="image" src="https://github.com/user-attachments/assets/2d3be97d-1f07-4f5e-9555-aa7040e7178f" />
 
 Todos os datasets ficam na localização EU do BigQuery, num projeto Google Cloud em modo sandbox (sem faturação).
 
