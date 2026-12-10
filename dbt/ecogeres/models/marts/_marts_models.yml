@@ -57,3 +57,29 @@ models:
           - not_null
       - name: nota_media
         description: soma_notas / n_avaliacoes (media ponderada do K12); NULL sem avaliacoes.
+  - name: mart_clientes
+    description: Uma linha por cliente (todos os 4500, incluindo os que nunca reservaram). Serve o K05 e a segmentacao de clientes.
+    columns:
+      - name: id_cliente
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_clientes')
+                field: id_cliente
+      - name: n_reservas
+        data_tests:
+          - not_null
+      - name: n_concluidas
+        data_tests:
+          - not_null
+      - name: gmv
+        data_tests:
+          - not_null
+      - name: data_primeira_reserva_concluida
+        description: Data de reserva da primeira reserva concluida; base do K05. NULL se o cliente nunca concluiu uma reserva.
+      - name: is_recorrente_historico
+        description: Duas ou mais reservas concluidas em todo o historico. Nao e o K06, que e calculado em DAX por periodo.
+        data_tests:
+          - not_null

@@ -76,3 +76,10 @@ Mínimo de avaliações para os rankings de ofertas: 5 (var min_avaliacoes_ranki
 - 11 das 50 combinações prática × tipo estão vazias: há práticas que só se aplicam a um dos tipos de oferta (regras fixas no gerador). O grain denso mantém essas linhas, com taxa de adoção 0.
 - A nota média por prática e tipo varia apenas entre 4,07 e 4,30. Com cerca de 150 avaliações por linha, a incerteza de cada média é de ±0,1, por isso esta amplitude é compatível com ruído puro. O top 5 do K12 deve ser apresentado com essa ressalva.
 - n_avaliacoes soma 5839 entre práticas (contra 2400 avaliações), porque uma avaliação conta para todas as práticas da oferta. Não é aditivo entre práticas.
+
+## mart_clientes
+
+- Decisão H: a data que define a "primeira reserva concluída" (K05) é a data em que o cliente reservou, e não a data da experiência. O K05 mede aquisição, e o cliente é adquirido quando decide comprar. A sazonalidade usa a data da experiência porque mede outra coisa.
+- Dos 4500 clientes, 399 nunca reservaram, 101 reservaram sem nunca concluir, 4000 têm pelo menos uma reserva concluída e 1200 têm duas ou mais. A recorrência histórica é de 30% (1200 / 4000), o valor de referência para validar a medida DAX do K06 sem filtro de período.
+- Os valores 4000 e 1200 são redondos demais para serem acaso: devem corresponder a parâmetros do gerador (a confirmar no YAML de configuração). A taxa de recorrência é, portanto, uma característica da simulação e não um resultado.
+- is_recorrente_historico é um atributo do cliente sobre todo o histórico. Não substitui o K06, que é calculado em DAX por período.
