@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: int_avaliacoes_reservas
+    description: Ligacao reconstruida entre cada avaliacao e a reserva concluida que a originou (1 linha por avaliacao).
+    columns:
+      - name: id_avaliacao
+        description: Chave da avaliacao.
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_avaliacoes')
+                field: id_avaliacao
+      - name: id_reserva
+        description: Reserva concluida associada; unica porque o gerador atribui uma avaliacao por reserva.
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_reservas')
+                field: id_reserva
+      - name: n_candidatas
+        description: Numero de reservas que cumpriam a regra; acima de 1 indica desempate.
+        data_tests:
+          - not_null
