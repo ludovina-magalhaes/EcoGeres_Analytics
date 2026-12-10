@@ -32,6 +32,9 @@ O projeto dbt tem **21 modelos e 158 testes**. Um `dbt build` completo termina c
 | core | tabelas | Modelo em estrela (factos e dimensões) com as regras de negócio, joins e cálculos (valor da reserva, receita, idade) |
 | marts | tabelas | Agregações ao grain de uma entidade, para os KPIs que não se calculam diretamente em DAX sobre o core |
 
+
+### Google Cloud
+<img width="194" height="358" alt="image" src="https://github.com/user-attachments/assets/a5da34a7-b2f1-42a1-9cf3-b90f893c588d" />
 Todos os datasets ficam na localização EU do BigQuery, num projeto Google Cloud em modo sandbox (sem faturação).
 
 ### Lineage dbt
