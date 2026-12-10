@@ -64,7 +64,7 @@ Os dados incluem imperfeições controladas, documentadas em `docs/controlo_impe
 | Telefone fora do padrão | 3 |
 | Comentário de avaliação nulo | 840 |
 
-O dicionário de dados está em `docs/dicionario_dados.md`.
+O dicionário de dados das tabelas de origem (camada raw) está em `docs/dicionario_dados.md`. As colunas dos modelos dbt estão descritas nos ficheiros YAML de cada camada e na documentação gerada pelo `dbt docs`.
 
 ## Modelo relacional
 
@@ -268,6 +268,7 @@ EcoGeres_Analytics/
 │   └── reference/cidade_pais.csv    # referência cidade-país (seed para o core)
 ├── data/raw/                        # CSV gerados (ignorados pelo Git)
 ├── dbt/ecogeres/
+│   ├── README.md                    # como usar o projeto dbt
 │   ├── dbt_project.yml              # camadas, datasets e vars de negócio
 │   ├── macros/generate_schema_name.sql
 │   ├── models/staging/              # 9 modelos, _sources.yml e _stg_models.yml
@@ -279,8 +280,8 @@ EcoGeres_Analytics/
 │   ├── controlo_imperfeicoes.csv
 │   ├── decisoes_core.md             # desenho e decisões da camada core
 │   ├── decisoes_marts.md            # destino de cada KPI, marts e limitações
-│   ├── dicionario_dados.md
-│   └── img/                         # diagramas de arquitetura e modelo relacional
+│   ├── dicionario_dados.md          # tabelas de origem (camada raw)
+│   └── img/                         # diagramas de arquitetura, modelo relacional e lineage
 ├── src/ecogeres_analytics/
 │   ├── generators/                  # um gerador por tabela e run_all.py
 │   ├── ingestion/load_raw.py        # carga para o BigQuery
