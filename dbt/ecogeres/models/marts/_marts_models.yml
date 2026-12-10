@@ -30,3 +30,30 @@ models:
         description: Verdadeiro quando n_avaliacoes atinge a var min_avaliacoes_ranking.
         data_tests:
           - not_null
+  - name: mart_praticas
+    description: Uma linha por pratica e tipo de oferta (grain denso, 25 x 2). Serve o K11 e o K12.
+    columns:
+      - name: id_pratica
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_praticas')
+                field: id_pratica
+      - name: tipo_oferta
+        data_tests:
+          - not_null
+      - name: n_ofertas
+        description: Ofertas do tipo com a pratica. Aditivo entre tipos; entre praticas soma associacoes, nao ofertas distintas.
+        data_tests:
+          - not_null
+      - name: taxa_adocao
+        description: n_ofertas / total_ofertas_tipo. Nao somar nem fazer media; recalcular em DAX a partir das partes.
+        data_tests:
+          - not_null
+      - name: n_avaliacoes
+        description: Avaliacoes das ofertas com a pratica. Aditivo entre tipos, NAO entre praticas (uma avaliacao conta para todas as praticas da oferta).
+        data_tests:
+          - not_null
+      - name: nota_media
+        description: soma_notas / n_avaliacoes (media ponderada do K12); NULL sem avaliacoes.

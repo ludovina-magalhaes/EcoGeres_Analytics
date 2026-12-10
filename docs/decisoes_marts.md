@@ -70,3 +70,9 @@ Consequência no core: novas colunas fct_avaliacoes.id_reserva e fct_reservas.te
 As notas são atribuídas a partir de uma distribuição fixa baralhada, independente da oferta, do operador e das práticas. Por isso, K07, K09 e K12 não podem mostrar relações reais: qualquer diferença é ruído de amostragem. Decisão: aceitar e documentar. Os rankings mostram sempre o número de avaliações e os resultados são apresentados como uma simulação.
 
 Mínimo de avaliações para os rankings de ofertas: 5 (var min_avaliacoes_ranking). Com este valor entram 172 das 400 ofertas (43%), em proporções semelhantes nos dois tipos (47% dos alojamentos e 40% das atividades).
+
+## Evidência no mart_praticas
+
+- 11 das 50 combinações prática × tipo estão vazias: há práticas que só se aplicam a um dos tipos de oferta (regras fixas no gerador). O grain denso mantém essas linhas, com taxa de adoção 0.
+- A nota média por prática e tipo varia apenas entre 4,07 e 4,30. Com cerca de 150 avaliações por linha, a incerteza de cada média é de ±0,1, por isso esta amplitude é compatível com ruído puro. O top 5 do K12 deve ser apresentado com essa ressalva.
+- n_avaliacoes soma 5839 entre práticas (contra 2400 avaliações), porque uma avaliação conta para todas as práticas da oferta. Não é aditivo entre práticas.
